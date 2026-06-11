@@ -1,0 +1,67 @@
+version: '3'
+
+vars:
+  BACKEND_PROJ: src/DermaClinic.Web
+  BACKEND_STARTUP: src/DermaClinic.Web
+  FRONTEND_DIR: dermaclinic-front
+  BACKEND_DIR: dermaclinic-back
+  MIGRATIONS_OUTPUT: Infrastructure/Data/Migrations
+  CONTEXT: AppDbContext
+
+tasks:
+  # ─── Backend ──────────────────────────────────
+  run:backend:
+    desc: "Run the backend API (dotnet run)"
+    dir: "{{.BACKEND_DIR}}"
+    cmds:
+      - dotnet run --project {{.BACKEND_PROJ}}
+    aliases:
+      - backend
+
+  # ─── Frontend ──────────────────────────────────
+  run:frontend:
+    desc: "Run the frontend dev server (yarn dev)"
+    dir: "{{.FRONTEND_DIR}}"
+    cmds:
+      - yarn run dev
+    aliases:
+      - frontend
+
+  lint:frontend:
+    desc: "Lint and fix frontend code"
+    dir: "{{.FRONTEND_DIR}}"
+    cmds:
+      - yarn run lint --fix
+    aliases:
+      - lint
+
+  # ─── EF Migrations ────────────────────────────
+  migration:add:
+    desc: "Create a new migration. Usage: task migration:add -- NAME=MigrationName"
+    requires:
+      vars: ["NAME"]
+    cmds:
+      - dotnet ef migrations add {{.NAME}}
+        -o {{.MIGRATIONS_OUTPUT}}
+        -c {{.CONTEXT}}
+        -p {{.BACKEND_PROJ}}
+        -s {{.BACKEND_STARTUP}}
+    aliases:
+      - addmigration
+      - newmigration
+
+  migration:update:
+    desc: "Apply pending migrations to the database"
+    cmds:
+      - dotnet ef database update
+        -c {{.CONTEXT}}
+        -p {{.BACKEND_PROJ}}
+        -s {{.BACKEND_STARTUP}}
+    aliases:
+      - updatedb
+
+  # ─── Utilities ─────────────────────────────────
+  dev:
+    desc: "Run both backend and frontend concurrently (requires a terminal multiplexer or separate shells)"
+    cmds:
+      - echo "Run 'task run:backend' and 'task run:frontend' in separate terminals"
