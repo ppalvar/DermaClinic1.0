@@ -1,45 +1,44 @@
-import { useEffect, useState } from 'react';
-import { getPublicSections } from '../../services/homepageService';
-import NavBar from '../../components/shared/NavBar';
-import AppointmentModal from '../../components/shared/AppointmentModal';
-import type { HomepageSection, HomepageItem, MultiLang, Lang } from '../../types';
+﻿import { useEffect, useState } from "react";
+import { getPublicSections } from "../../services/homepageService";
+import NavBar from "../../components/shared/NavBar";
+import AppointmentModal from "../../components/shared/AppointmentModal";
+import { useLang } from "../../context/LanguageContext";
+import type { HomepageSection, HomepageItem, MultiLang } from "../../types";
 
-const LANG: Lang = 'es'; // In a full i18n setup, read from context or cookie
-
-function t(mlText: Partial<MultiLang> | null | undefined): string {
-    if (!mlText) return '';
-    return mlText[LANG] ?? mlText['es'] ?? Object.values(mlText)[0] ?? '';
+function t(mlText: Partial<MultiLang> | null | undefined, lang: string): string {
+    if (!mlText) return "";
+    return (mlText as Record<string, string>)[lang]
+        ?? mlText["es"]
+        ?? Object.values(mlText)[0]
+        ?? "";
 }
-
-// ---------------------------------------------------------------------------
-// Section renderers
-// ---------------------------------------------------------------------------
 
 interface SectionProps {
     section: HomepageSection;
+    lang: string;
     onBook?: () => void;
 }
 
-function HeroSection({ section, onBook }: SectionProps) {
+function HeroSection({ section, lang, onBook }: SectionProps) {
     return (
         <section className="hero-section">
             <div className="hero-section__bg">
-                <img src={section.imageUrl ?? ''} alt={t(section.imageAlt)} />
+                <img src={section.imageUrl ?? ""} alt={t(section.imageAlt, lang)} />
             </div>
             <div className="hero-section__overlay" />
             <div className="hero-section__content">
-                {t(section.eyebrow) && (
-                    <p className="hero-section__eyebrow">{t(section.eyebrow)}</p>
+                {t(section.eyebrow, lang) && (
+                    <p className="hero-section__eyebrow">{t(section.eyebrow, lang)}</p>
                 )}
-                <h1 className="hero-section__title">{t(section.title)}</h1>
-                <p className="hero-section__body">{t(section.body)}</p>
+                <h1 className="hero-section__title">{t(section.title, lang)}</h1>
+                <p className="hero-section__body">{t(section.body, lang)}</p>
                 <div className="hero-section__actions">
                     <button className="btn btn--primary" onClick={onBook}>
-                        {t(section.primaryLabel) || 'Book Appointment'}
+                        {t(section.primaryLabel, lang) || "Book Appointment"}
                     </button>
                     {section.secondaryUrl && (
                         <a className="btn btn--white" href={section.secondaryUrl}>
-                            {t(section.secondaryLabel) || 'Learn More'}
+                            {t(section.secondaryLabel, lang) || "Learn More"}
                         </a>
                     )}
                 </div>
@@ -48,24 +47,24 @@ function HeroSection({ section, onBook }: SectionProps) {
     );
 }
 
-function WelcomeSection({ section }: SectionProps) {
+function WelcomeSection({ section, lang }: SectionProps) {
     const stats: HomepageItem[] =
-        section.items?.filter((i) => i.itemType === 'Stat') ?? [];
+        section.items?.filter((i) => i.itemType === "Stat") ?? [];
 
     return (
         <section id="welcome" className="welcome-section">
             <div className="welcome-section__inner">
                 <div>
-                    {t(section.eyebrow) && (
-                        <p className="eyebrow" style={{ marginBottom: 'var(--space-xs)' }}>
-                            {t(section.eyebrow)}
+                    {t(section.eyebrow, lang) && (
+                        <p className="eyebrow" style={{ marginBottom: "var(--space-xs)" }}>
+                            {t(section.eyebrow, lang)}
                         </p>
                     )}
-                    <h2 style={{ marginBottom: 'var(--space-sm)' }}>{t(section.title)}</h2>
-                    <p>{t(section.body)}</p>
-                    {t(section.secondaryBody) && (
-                        <p style={{ marginTop: 'var(--space-sm)', color: 'rgba(44,44,44,0.7)' }}>
-                            {t(section.secondaryBody)}
+                    <h2 style={{ marginBottom: "var(--space-sm)" }}>{t(section.title, lang)}</h2>
+                    <p>{t(section.body, lang)}</p>
+                    {t(section.secondaryBody, lang) && (
+                        <p style={{ marginTop: "var(--space-sm)", color: "rgba(44,44,44,0.7)" }}>
+                            {t(section.secondaryBody, lang)}
                         </p>
                     )}
                 </div>
@@ -73,8 +72,8 @@ function WelcomeSection({ section }: SectionProps) {
                     <div className="welcome-section__stats">
                         {stats.map((s) => (
                             <div key={s.id} className="stat-item">
-                                <div className="stat-item__value">{t(s.title)}</div>
-                                <div className="stat-item__label">{t(s.label)}</div>
+                                <div className="stat-item__value">{t(s.title, lang)}</div>
+                                <div className="stat-item__label">{t(s.label, lang)}</div>
                             </div>
                         ))}
                     </div>
@@ -84,21 +83,21 @@ function WelcomeSection({ section }: SectionProps) {
     );
 }
 
-function CardsSection({ section }: SectionProps) {
+function CardsSection({ section, lang }: SectionProps) {
     const cards: HomepageItem[] =
-        section.items?.filter((i) => i.itemType === 'Card') ?? [];
+        section.items?.filter((i) => i.itemType === "Card") ?? [];
 
     return (
         <section id="services" className="cards-section">
             <div className="cards-section__inner">
                 <div className="cards-section__header">
-                    {t(section.eyebrow) && (
-                        <p className="cards-section__eyebrow">{t(section.eyebrow)}</p>
+                    {t(section.eyebrow, lang) && (
+                        <p className="cards-section__eyebrow">{t(section.eyebrow, lang)}</p>
                     )}
-                    <h2>{t(section.title)}</h2>
-                    {t(section.body) && (
-                        <p style={{ marginTop: 'var(--space-xs)', color: 'rgba(44,44,44,0.7)' }}>
-                            {t(section.body)}
+                    <h2>{t(section.title, lang)}</h2>
+                    {t(section.body, lang) && (
+                        <p style={{ marginTop: "var(--space-xs)", color: "rgba(44,44,44,0.7)" }}>
+                            {t(section.body, lang)}
                         </p>
                     )}
                 </div>
@@ -109,12 +108,12 @@ function CardsSection({ section }: SectionProps) {
                                 <img
                                     className="service-card__img"
                                     src={card.imageUrl}
-                                    alt={t(card.imageAlt)}
+                                    alt={t(card.imageAlt, lang)}
                                 />
                             )}
                             <div className="service-card__body">
-                                <h3 className="service-card__title">{t(card.title)}</h3>
-                                <p className="service-card__text">{t(card.body)}</p>
+                                <h3 className="service-card__title">{t(card.title, lang)}</h3>
+                                <p className="service-card__text">{t(card.body, lang)}</p>
                             </div>
                         </article>
                     ))}
@@ -124,18 +123,18 @@ function CardsSection({ section }: SectionProps) {
     );
 }
 
-// Map sectionType → renderer component
-const SECTION_RENDERERS: Partial<Record<HomepageSection['sectionType'], React.FC<SectionProps>>> = {
+type SectionRendererMap = Partial<
+    Record<HomepageSection["sectionType"], React.FC<SectionProps>>
+>;
+
+const SECTION_RENDERERS: SectionRendererMap = {
     Hero: HeroSection,
     Welcome: WelcomeSection,
     Cards: CardsSection,
 };
 
-// ---------------------------------------------------------------------------
-// Page
-// ---------------------------------------------------------------------------
-
 export default function Home() {
+    const { lang } = useLang();
     const [sections, setSections] = useState<HomepageSection[]>([]);
     const [modalOpen, setModalOpen] = useState<boolean>(false);
 
@@ -150,7 +149,7 @@ export default function Home() {
             {sections.map((s) => {
                 const Renderer = SECTION_RENDERERS[s.sectionType];
                 return Renderer ? (
-                    <Renderer key={s.id} section={s} onBook={() => setModalOpen(true)} />
+                    <Renderer key={s.id} section={s} lang={lang} onBook={() => setModalOpen(true)} />
                 ) : null;
             })}
 

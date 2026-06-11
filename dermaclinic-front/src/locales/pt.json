@@ -1,0 +1,53 @@
+﻿{
+  "nav": {
+    "about": "Sobre N\u00f3s",
+    "services": "Servi\u00e7os",
+    "contact": "Contato",
+    "bookAppointment": "Agendar Consulta"
+  },
+  "footer": {
+    "tagline": "Cuidado dermatol\u00f3gico especializado com tecnologia moderna e um toque humano.",
+    "navigate": "Navegar",
+    "contact": "Contato",
+    "allRightsReserved": "Todos os direitos reservados."
+  },
+  "modal": {
+    "title": "Agendar uma Consulta",
+    "fullName": "Nome Completo",
+    "email": "E-mail",
+    "phone": "Telefone",
+    "preferredDate": "Data Preferida",
+    "preferredTime": "Hor\u00e1rio Preferido",
+    "language": "Idioma",
+    "reasonForVisit": "Motivo da Consulta",
+    "cancel": "Cancelar",
+    "sendRequest": "Enviar Solicita\u00e7\u00e3o",
+    "sending": "Enviando\u2026",
+    "successMessage": "Sua solicita\u00e7\u00e3o foi enviada. Entraremos em contato em breve.",
+    "errorRequired": "Por favor, preencha todos os campos obrigat\u00f3rios.",
+    "errorSubmit": "N\u00e3o foi poss\u00edvel enviar sua solicita\u00e7\u00e3o. Por favor, tente novamente.",
+    "close": "Fechar"
+  },
+  "sidebar": {
+    "overview": "Vis\u00e3o Geral",
+    "management": "Gerenciamento",
+    "dashboard": "Painel",
+    "appointments": "Consultas",
+    "homepage": "P\u00e1gina Inicial",
+    "users": "Usu\u00e1rios",
+    "signOut": "Sair",
+    "backToWebsite": "\u2190 Voltar ao site"
+  },
+  "login": {
+    "eyebrow": "Acesso Administrativo",
+    "title": "Entrar",
+    "emailLabel": "Endere\u00e7o de e-mail",
+    "emailPlaceholder": "admin@dermaclinic.com",
+    "passwordLabel": "Senha",
+    "passwordPlaceholder": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+    "submit": "Entrar",
+    "submitting": "Entrando\u2026",
+    "error": "E-mail ou senha inv\u00e1lidos. Por favor, tente novamente.",
+    "backToWebsite": "\u2190 Voltar ao site"
+  }
+}

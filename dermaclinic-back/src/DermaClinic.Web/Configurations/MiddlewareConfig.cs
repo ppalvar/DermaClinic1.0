@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using DermaClinic.Web.Infrastructure.Data;
 using Scalar.AspNetCore;
+using System.Text.Json.Serialization;
 
 namespace DermaClinic.Web.Configurations;
 
@@ -25,7 +26,10 @@ public static class MiddlewareConfig
 
     app.UseAuthentication();
     app.UseAuthorization();
-    app.UseFastEndpoints();
+    app.UseFastEndpoints(c =>
+{
+    c.Serializer.Options.Converters.Add(new JsonStringEnumConverter());
+});
 
     if (app.Environment.IsDevelopment())
     {

@@ -1,0 +1,53 @@
+﻿{
+  "nav": {
+    "about": "Sobre Nosotros",
+    "services": "Servicios",
+    "contact": "Contacto",
+    "bookAppointment": "Reservar Turno"
+  },
+  "footer": {
+    "tagline": "Atenci\u00f3n dermatol\u00f3gica experta con tecnolog\u00eda moderna y un trato humano.",
+    "navigate": "Navegar",
+    "contact": "Contacto",
+    "allRightsReserved": "Todos los derechos reservados."
+  },
+  "modal": {
+    "title": "Reservar un Turno",
+    "fullName": "Nombre Completo",
+    "email": "Correo Electr\u00f3nico",
+    "phone": "Tel\u00e9fono",
+    "preferredDate": "Fecha Preferida",
+    "preferredTime": "Horario Preferido",
+    "language": "Idioma",
+    "reasonForVisit": "Motivo de la Consulta",
+    "cancel": "Cancelar",
+    "sendRequest": "Enviar Solicitud",
+    "sending": "Enviando\u2026",
+    "successMessage": "Tu solicitud fue enviada. Pronto nos pondremos en contacto contigo.",
+    "errorRequired": "Por favor complet\u00e1 todos los campos obligatorios.",
+    "errorSubmit": "No se pudo enviar la solicitud. Por favor intent\u00e1 nuevamente.",
+    "close": "Cerrar"
+  },
+  "sidebar": {
+    "overview": "Resumen",
+    "management": "Gesti\u00f3n",
+    "dashboard": "Panel Principal",
+    "appointments": "Turnos",
+    "homepage": "P\u00e1gina Principal",
+    "users": "Usuarios",
+    "signOut": "Cerrar sesi\u00f3n",
+    "backToWebsite": "\u2190 Volver al sitio"
+  },
+  "login": {
+    "eyebrow": "Acceso Administrativo",
+    "title": "Iniciar sesi\u00f3n",
+    "emailLabel": "Correo electr\u00f3nico",
+    "emailPlaceholder": "admin@dermaclinic.com",
+    "passwordLabel": "Contrase\u00f1a",
+    "passwordPlaceholder": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+    "submit": "Iniciar sesi\u00f3n",
+    "submitting": "Iniciando sesi\u00f3n\u2026",
+    "error": "Correo o contrase\u00f1a incorrectos. Por favor intent\u00e1 nuevamente.",
+    "backToWebsite": "\u2190 Volver al sitio"
+  }
+}

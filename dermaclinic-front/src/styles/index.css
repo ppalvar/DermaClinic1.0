@@ -8,6 +8,7 @@
 @import './components/modal.css';
 @import './components/navbar.css';
 @import './components/footer.css';
+@import './components/lang-switcher.css';
 
 /* Multi-language input tabs */
 .ml-input {

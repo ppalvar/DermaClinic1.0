@@ -16,7 +16,7 @@ export type Lang = 'es' | 'en' | 'pt';
 // Auth
 // ---------------------------------------------------------------------------
 
-export type UserRole = 'Admin' | 'Doctor';
+export type UserRole = 'Admin' | 'Doctor' | 'User' | 'Client' | 'Developer';
 
 export interface AuthUser {
   id: number;
@@ -40,20 +40,20 @@ export interface LoginPayload {
 // ---------------------------------------------------------------------------
 
 export type SectionType = 'Hero' | 'Welcome' | 'Cards' | 'Content';
-export type ItemType    = 'Card' | 'Stat' | 'Feature';
+export type ItemType = 'Card' | 'Stat' | 'Feature';
 
 export interface HomepageItem {
   id: number;
   itemType: ItemType;
   displayOrder: number;
   isPublished: boolean;
-  label:    MultiLang;
-  title:    MultiLang;
-  body:     MultiLang;
+  label: MultiLang;
+  title: MultiLang;
+  body: MultiLang;
   imageUrl: string | null;
   imageAlt: MultiLang;
   ctaLabel: MultiLang;
-  ctaUrl:   string | null;
+  ctaUrl: string | null;
   cssVariant: string | null;
 }
 
@@ -63,16 +63,16 @@ export interface HomepageSection {
   adminLabel: string;
   displayOrder: number;
   isPublished: boolean;
-  eyebrow:       MultiLang;
-  title:         MultiLang;
-  body:          MultiLang;
+  eyebrow: MultiLang;
+  title: MultiLang;
+  body: MultiLang;
   secondaryBody: MultiLang;
-  imageUrl:      string | null;
-  imageAlt:      MultiLang;
-  primaryLabel:  MultiLang;
-  primaryUrl:    string | null;
+  imageUrl: string | null;
+  imageAlt: MultiLang;
+  primaryLabel: MultiLang;
+  primaryUrl: string | null;
   secondaryLabel: MultiLang;
-  secondaryUrl:   string | null;
+  secondaryUrl: string | null;
   cssVariant: string | null;
   items: HomepageItem[];
 }

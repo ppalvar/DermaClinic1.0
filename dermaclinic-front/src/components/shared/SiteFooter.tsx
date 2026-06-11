@@ -1,22 +1,24 @@
+﻿import { useTranslation } from "react-i18next";
+
 export default function SiteFooter() {
+    const { t } = useTranslation();
+
     return (
-        <footer className="site-footer">
+        <footer className="site-footer" id="contact">
             <div className="site-footer__inner">
                 <div>
                     <p className="site-footer__logo">DermaClinic</p>
-                    <p className="site-footer__tagline">
-                        Expert dermatological care with modern technology and a human touch.
-                    </p>
+                    <p className="site-footer__tagline">{t("footer.tagline")}</p>
                 </div>
                 <div>
-                    <p className="site-footer__nav-title">Navigate</p>
+                    <p className="site-footer__nav-title">{t("footer.navigate")}</p>
                     <ul className="site-footer__nav-list">
-                        <li><a href="#welcome" className="site-footer__link">About</a></li>
-                        <li><a href="#services" className="site-footer__link">Services</a></li>
+                        <li><a href="#welcome" className="site-footer__link">{t("nav.about")}</a></li>
+                        <li><a href="#services" className="site-footer__link">{t("nav.services")}</a></li>
                     </ul>
                 </div>
                 <div>
-                    <p className="site-footer__nav-title">Contact</p>
+                    <p className="site-footer__nav-title">{t("footer.contact")}</p>
                     <ul className="site-footer__nav-list">
                         <li>
                             <a href="mailto:info@dermaclinic.com" className="site-footer__link">
@@ -28,7 +30,7 @@ export default function SiteFooter() {
             </div>
             <div className="site-footer__bottom">
                 <p className="site-footer__copyright">
-                    © {new Date().getFullYear()} DermaClinic. All rights reserved.
+                    &copy; {new Date().getFullYear()} DermaClinic. {t("footer.allRightsReserved")}
                 </p>
             </div>
         </footer>

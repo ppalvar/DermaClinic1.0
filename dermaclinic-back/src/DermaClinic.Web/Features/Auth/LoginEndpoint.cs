@@ -10,19 +10,24 @@ namespace DermaClinic.Web.Features.Auth;
 
 public sealed record LoginRequest(string Email, string Password);
 
-public sealed record LoginResponse(
-  string Token,
-  int    Id,
+public sealed record UserLoginResponse(
+  int Id,
   string FullName,
   string Email,
-  string Role);
+  string Role
+);
+
+public sealed record LoginResponse(
+  string Token,
+  UserLoginResponse User
+  );
 
 //  Endpoint 
 
 /// <summary>POST /auth/login â€“ validates credentials and returns a signed JWT.</summary>
 public sealed class LoginEndpoint(
   IReadRepository<User> users,
-  JwtService            jwtService)
+  JwtService jwtService)
   : Endpoint<LoginRequest, Results<Ok<LoginResponse>, UnauthorizedHttpResult>>
 {
   public override void Configure()
@@ -32,7 +37,7 @@ public sealed class LoginEndpoint(
     Tags("Auth");
     Summary(s =>
     {
-      s.Summary     = "Authenticate and obtain a JWT";
+      s.Summary = "Authenticate and obtain a JWT";
       s.Description = "Validates email + password and returns a signed bearer token.";
       s.Responses[200] = "Authenticated successfully";
       s.Responses[401] = "Wrong credentials or inactive account";
@@ -52,8 +57,11 @@ public sealed class LoginEndpoint(
       return TypedResults.Unauthorized();
     }
 
-    var token    = jwtService.CreateToken(user);
-    var response = new LoginResponse(token, user.Id, user.FullName, user.Email, user.Role.ToString());
+    var token = jwtService.CreateToken(user);
+    var response = new LoginResponse(token, new UserLoginResponse(user.Id,
+                                                                  user.FullName,
+                                                                  user.Email,
+                                                                  user.Role.ToString()));
     return TypedResults.Ok(response);
   }
 }

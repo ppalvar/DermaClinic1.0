@@ -1,0 +1,53 @@
+﻿{
+  "nav": {
+    "about": "About",
+    "services": "Services",
+    "contact": "Contact",
+    "bookAppointment": "Book Appointment"
+  },
+  "footer": {
+    "tagline": "Expert dermatological care with modern technology and a human touch.",
+    "navigate": "Navigate",
+    "contact": "Contact",
+    "allRightsReserved": "All rights reserved."
+  },
+  "modal": {
+    "title": "Book an Appointment",
+    "fullName": "Full Name",
+    "email": "Email",
+    "phone": "Phone",
+    "preferredDate": "Preferred Date",
+    "preferredTime": "Preferred Time",
+    "language": "Language",
+    "reasonForVisit": "Reason for Visit",
+    "cancel": "Cancel",
+    "sendRequest": "Send Request",
+    "sending": "Sending\u2026",
+    "successMessage": "Your request has been submitted. We will contact you shortly.",
+    "errorRequired": "Please fill in all required fields.",
+    "errorSubmit": "Could not submit your request. Please try again.",
+    "close": "Close"
+  },
+  "sidebar": {
+    "overview": "Overview",
+    "management": "Management",
+    "dashboard": "Dashboard",
+    "appointments": "Appointments",
+    "homepage": "Homepage",
+    "users": "Users",
+    "signOut": "Sign out",
+    "backToWebsite": "\u2190 Back to website"
+  },
+  "login": {
+    "eyebrow": "Back-Office Access",
+    "title": "Sign in",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "admin@dermaclinic.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+    "submit": "Sign in",
+    "submitting": "Signing in\u2026",
+    "error": "Invalid email or password. Please try again.",
+    "backToWebsite": "\u2190 Back to website"
+  }
+}
