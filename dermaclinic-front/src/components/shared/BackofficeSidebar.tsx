@@ -85,9 +85,6 @@ export default function BackofficeSidebar({ isOpen, onClose }: BackofficeSidebar
                 </nav>
 
                 <div className="bo-sidebar__footer">
-                    <div style={{ marginBottom: "0.75rem" }}>
-                        <LanguageSwitcher variant="light" />
-                    </div>
                     <button
                         className="bo-sidebar__back-link"
                         style={{ background: "none", border: "none", cursor: "pointer", width: "100%", textAlign: "left" }}

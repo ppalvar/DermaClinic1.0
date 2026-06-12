@@ -129,6 +129,7 @@
 .bo-detail-item      { display: flex; flex-direction: column; gap: 0.2rem; }
 .bo-detail-item__label { font-family: var(--font-ui); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(44,44,44,0.45); }
 .bo-detail-item__value { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--color-text); }
+.bo-detail-item__overflow { max-height: 10em; overflow: hidden scroll; }
 
 /* Empty state */
 .bo-empty { text-align: center; padding: var(--space-xl) var(--space-md); color: rgba(44,44,44,0.4); font-family: var(--font-ui); }

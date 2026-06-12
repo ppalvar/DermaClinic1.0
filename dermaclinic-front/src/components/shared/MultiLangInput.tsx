@@ -25,18 +25,6 @@ export default function MultiLangInput({
                     {label}{required ? ' *' : ''}
                 </label>
             )}
-            <div className="ml-input__tabs">
-                {LANGS.map((lang) => (
-                    <button
-                        key={lang}
-                        type="button"
-                        className={`ml-input__tab${active === lang ? ' ml-input__tab--active' : ''}`}
-                        onClick={() => setActive(lang)}
-                    >
-                        {lang.toUpperCase()}
-                    </button>
-                ))}
-            </div>
             {LANGS.map((lang) =>
                 textarea ? (
                     <textarea
@@ -59,6 +47,18 @@ export default function MultiLangInput({
                     />
                 )
             )}
+            <div className="ml-input__tabs">
+                {LANGS.map((lang) => (
+                    <button
+                        key={lang}
+                        type="button"
+                        className={`ml-input__tab${active === lang ? ' ml-input__tab--active' : ''}`}
+                        onClick={() => setActive(lang)}
+                    >
+                        {lang.toUpperCase()}
+                    </button>
+                ))}
+            </div>
         </div>
     );
 }

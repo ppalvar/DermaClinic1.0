@@ -1,6 +1,6 @@
 import axios, { type AxiosInstance } from 'axios';
 
-const BASE_URL: string = import.meta.env.VITE_API_URL ?? 'https://localhost:57379/';
+const BASE_URL: string = import.meta.env.VITE_API_URL ?? 'http://localhost:57379/';
 
 const api: AxiosInstance = axios.create({ baseURL: BASE_URL });
 

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Outlet, useOutletContext } from 'react-router-dom';
 import BackofficeSidebar from '../shared/BackofficeSidebar';
 import type { BackofficeOutletContext } from '../../types';
+import LanguageSwitcher from '../shared/LanguageSwitcher';
 
 export default function BackofficeLayout() {
     const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
@@ -30,6 +31,10 @@ export default function BackofficeLayout() {
                     >
                         ☰
                     </button>
+
+                    <div>
+                        <LanguageSwitcher variant="dark" />
+                    </div>
                 </header>
 
                 <main className="bo-main">
@@ -40,16 +45,11 @@ export default function BackofficeLayout() {
     );
 }
 
-/**
- * Typed helper hook used in each backoffice page to set the topbar title.
- * Replace the useState-based call with useEffect for a cleaner pattern.
- */
 export function usePageTitle(title: string, subtitle = ''): void {
     const ctx = useOutletContext<BackofficeOutletContext>();
-    // useEffect runs after mount and whenever title/subtitle change
-     
-    useState(() => {
+
+    useEffect(() => {
         ctx?.setPageTitle(title);
         ctx?.setPageSubtitle(subtitle);
-    });
+    }, [title, subtitle, ctx]);
 }
