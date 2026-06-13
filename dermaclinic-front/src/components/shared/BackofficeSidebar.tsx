@@ -33,6 +33,7 @@ export default function BackofficeSidebar({ isOpen, onClose }: BackofficeSidebar
             groupLabel: t("sidebar.management"),
             items: [
                 { to: "/backoffice/appointments", label: t("sidebar.appointments"), roles: ["Admin", "Doctor"] },
+                { to: "/backoffice/patients", label: t("sidebar.patients"), roles: ["Admin", "Doctor"] },
                 { to: "/backoffice/homepage", label: t("sidebar.homepage"), roles: ["Admin"] },
                 { to: "/backoffice/users", label: t("sidebar.users"), roles: ["Admin"] },
             ],

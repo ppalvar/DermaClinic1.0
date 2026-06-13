@@ -40,6 +40,7 @@ tasks:
     desc: "Create a new migration. Usage: task migration:add -- NAME=MigrationName"
     requires:
       vars: ["NAME"]
+    dir: "{{.BACKEND_DIR}}"
     cmds:
       - dotnet ef migrations add {{.NAME}}
         -o {{.MIGRATIONS_OUTPUT}}
@@ -52,6 +53,7 @@ tasks:
 
   migration:update:
     desc: "Apply pending migrations to the database"
+    dir: "{{.BACKEND_DIR}}"
     cmds:
       - dotnet ef database update
         -c {{.CONTEXT}}

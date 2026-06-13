@@ -11,6 +11,8 @@ import Dashboard from "./pages/backoffice/Dashboard";
 import AppointmentRequests from "./pages/backoffice/AppointmentRequests";
 import HomepagePage from "./pages/backoffice/HomepagePage";
 import Users from "./pages/backoffice/Users";
+import Patients from "./pages/backoffice/Patients";
+import PatientHistory from "./pages/backoffice/PatientHistory";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
 
 export default function App() {
@@ -31,6 +33,8 @@ export default function App() {
                                 <Route path="/backoffice/appointments" element={<AppointmentRequests />} />
                                 <Route path="/backoffice/homepage" element={<HomepagePage />} />
                                 <Route path="/backoffice/users" element={<Users />} />
+                                <Route path="/backoffice/patients" element={<Patients />} />
+                                <Route path="/backoffice/patients/:id" element={<PatientHistory />} />
                             </Route>
                         </Route>
 
