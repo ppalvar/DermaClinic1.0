@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // Clinical History types
 // -----------------------------------------------------------------------
 
@@ -30,9 +30,10 @@ export type MedicationForm =
 export type TreatmentRoute = 'Topical' | 'Oral' | 'Injectable' | 'Intralesional' | 'Other';
 export type StudyType = 'Biopsy' | 'LabTest' | 'Culture' | 'Dermoscopy' | 'ImageFile' | 'PatchTest' | 'WoodLamp' | 'Other';
 
-// â”€â”€ Patient â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+//  Patient 
 export interface Patient {
     id: number;
+    patientCode: string;
     documentNumber: string;
     documentType: DocumentType;
     fullName: string;
@@ -69,7 +70,7 @@ export interface PatientDetail extends Patient {
     medicalRecord: MedicalRecordSummary | null;
 }
 
-// â”€â”€ Visit â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+//  Visit 
 export interface ExaminationFinding {
     id: number;
     bodyZone: BodyZone;
@@ -143,7 +144,7 @@ export interface Visit {
     studies: ComplementaryStudy[];
 }
 
-// â”€â”€ Medication / Diagnosis catalog â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+//  Medication / Diagnosis catalog 
 export interface MedicationIngredient {
     id: number;
     activeSubstance: string;
@@ -170,7 +171,7 @@ export interface DiagnosisCatalogEntry {
     description: string | null;
 }
 
-// â”€â”€ Create Visit Payload â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+//  Create Visit Payload 
 export interface CreateVisitPayload {
     medicalRecordId: number;
     visitDate: string;
@@ -225,4 +226,75 @@ export interface CreateStudyPayload {
     name: string;
     orderedDate?: string;
     notes?: string;
+}
+// ---------------------------------------------------------------------------
+// Image upload payload
+// ---------------------------------------------------------------------------
+export interface UploadStudyImagePayload {
+    studyId: number;
+    base64Data: string;
+    fileName: string;
+    contentType: string;
+}
+
+// ---------------------------------------------------------------------------
+// Create/Edit Patient payloads
+// ---------------------------------------------------------------------------
+export interface CreatePatientPayload {
+    documentNumber: string;
+    documentType: DocumentType;
+    fullName: string;
+    dateOfBirth: string;
+    biologicalSex: BiologicalSex;
+    email?: string;
+    phone?: string;
+    address?: string;
+    occupation?: string;
+    skinPhototype?: SkinPhototype;
+    referredBy?: string;
+    createMedicalRecord?: boolean;
+    personalPathologicalHistory?: string;
+    familyDermatologicalHistory?: string;
+    knownAllergies?: string;
+    currentMedications?: string;
+    isAtopic?: boolean;
+    hasPhotodermatosis?: boolean;
+    smoker?: boolean;
+    consentSigned?: boolean;
+    consentDate?: string;
+    additionalNotes?: string;
+}
+
+export interface UpdatePatientPayload {
+    fullName: string;
+    email?: string;
+    phone?: string;
+    address?: string;
+    occupation?: string;
+    skinPhototype?: SkinPhototype;
+    referredBy?: string;
+    personalPathologicalHistory?: string;
+    familyDermatologicalHistory?: string;
+    knownAllergies?: string;
+    currentMedications?: string;
+    isAtopic?: boolean;
+    hasPhotodermatosis?: boolean;
+    smoker?: boolean;
+    consentSigned?: boolean;
+    consentDate?: string;
+    additionalNotes?: string;
+}
+
+export interface CreateMedicalRecordPayload {
+    patientId: number;
+    personalPathologicalHistory?: string;
+    familyDermatologicalHistory?: string;
+    knownAllergies?: string;
+    currentMedications?: string;
+    isAtopic?: boolean;
+    hasPhotodermatosis?: boolean;
+    smoker?: boolean;
+    consentSigned?: boolean;
+    consentDate?: string;
+    additionalNotes?: string;
 }

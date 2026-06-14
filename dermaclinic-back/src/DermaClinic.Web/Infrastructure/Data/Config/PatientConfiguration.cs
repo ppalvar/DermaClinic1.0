@@ -1,4 +1,4 @@
-﻿using DermaClinic.Web.Domain.ClinicalHistoryAggregate;
+using DermaClinic.Web.Domain.ClinicalHistoryAggregate;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,6 +10,9 @@ public class PatientConfiguration : IEntityTypeConfiguration<Patient>
     {
         builder.ToTable("Patient");
         builder.HasKey(p => p.Id);
+        builder.Property(p => p.EditedByUserId);
+        builder.HasIndex(p => p.PatientCode).IsUnique();
+        builder.Property(p => p.PatientCode).IsRequired().HasMaxLength(12);
         builder.HasIndex(p => p.DocumentNumber).IsUnique();
         builder.HasIndex(p => p.FullName);
         builder.Property(p => p.DocumentNumber).IsRequired().HasMaxLength(20);

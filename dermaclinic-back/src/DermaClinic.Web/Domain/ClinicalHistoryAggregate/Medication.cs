@@ -28,7 +28,7 @@ public class Medication : EntityBase, IAggregateRoot
 
     public bool IsActive { get; private set; } = true;
 
-    // Navigation â€” child ingredients for compound medications
+    // Navigation child ingredients for compound medications
     public ICollection<MedicationIngredient> Ingredients { get; private set; } = new List<MedicationIngredient>();
     public ICollection<Treatment> Treatments { get; private set; } = new List<Treatment>();
 
@@ -40,13 +40,30 @@ public class Medication : EntityBase, IAggregateRoot
     {
         return new Medication
         {
-            GenericName          = genericName.Trim(),
-            CommercialName       = commercialName?.Trim(),
-            Form                 = form,
+            GenericName = genericName.Trim(),
+            CommercialName = commercialName?.Trim(),
+            Form = form,
             DefaultConcentration = defaultConcentration?.Trim(),
-            IsCompound           = isCompound,
-            Notes                = notes?.Trim(),
-            IsActive             = true
+            IsCompound = isCompound,
+            Notes = notes?.Trim(),
+            IsActive = true
         };
+    }
+
+    internal void Update(string genericName,
+                         MedicationForm form,
+                         string? commercialName,
+                         string? defaultConcentration,
+                         bool isCompound,
+                         string? notes,
+                         bool isActive)
+    {
+        if (genericName != null) this.GenericName = genericName;
+        this.Form = form;
+        if (commercialName != null) this.CommercialName = commercialName;
+        if (defaultConcentration != null) this.DefaultConcentration = defaultConcentration;
+        this.IsCompound = isCompound;
+        if (notes != null) this.Notes = notes;
+        this.IsActive = isActive;
     }
 }

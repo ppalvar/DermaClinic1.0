@@ -13,7 +13,7 @@ public sealed class CreateUserRequest
   public Role Role { get; init; } = Role.Doctor;
 }
 
-/// <summary>POST /users â€“ creates a user with an auto-generated temporary password. Admin only.</summary>
+/// <summary>POST /users - creates a user with an auto-generated temporary password. Admin only.</summary>
 public sealed class CreateUserEndpoint(IRepository<User> repo)
   : Endpoint<CreateUserRequest, Results<Created<UserDto>, ValidationProblem>>
 {

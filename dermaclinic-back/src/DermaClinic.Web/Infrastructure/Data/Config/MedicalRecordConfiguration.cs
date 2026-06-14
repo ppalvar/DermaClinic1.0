@@ -1,4 +1,4 @@
-﻿using DermaClinic.Web.Domain.ClinicalHistoryAggregate;
+using DermaClinic.Web.Domain.ClinicalHistoryAggregate;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,6 +10,7 @@ public class MedicalRecordConfiguration : IEntityTypeConfiguration<MedicalRecord
     {
         builder.ToTable("MedicalRecord");
         builder.HasKey(r => r.Id);
+        builder.Property(r => r.EditedByUserId);
         builder.Property(r => r.PersonalPathologicalHistory).HasMaxLength(2000);
         builder.Property(r => r.FamilyDermatologicalHistory).HasMaxLength(2000);
         builder.Property(r => r.KnownAllergies).HasMaxLength(1000);

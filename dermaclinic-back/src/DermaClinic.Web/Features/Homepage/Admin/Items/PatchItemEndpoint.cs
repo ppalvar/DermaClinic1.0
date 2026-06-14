@@ -34,7 +34,7 @@ public sealed class PatchItemRequest
     CssVariant   : CssVariant);
 }
 
-/// <summary>PATCH /homepage/{sectionId}/items/{itemId} â€“ partial update. Admin only.</summary>
+/// <summary>PATCH /homepage/{sectionId}/items/{itemId} - partial update. Admin only.</summary>
 public sealed class PatchItemEndpoint(IRepository<HomepageSection> repo)
   : Endpoint<PatchItemRequest, Results<Ok<HomepageItemDto>, NotFound>>
 {

@@ -22,7 +22,7 @@ public sealed class CreateAppointmentRequest
 
 //  Endpoint 
 
-/// <summary>POST /appointments â€“ public form submission.</summary>
+/// <summary>POST /appointments - public form submission.</summary>
 public sealed class CreateAppointmentEndpoint(IRepository<AppointmentRequest> repo)
   : Endpoint<CreateAppointmentRequest, Results<Created<AppointmentDto>, ValidationProblem>>
 {

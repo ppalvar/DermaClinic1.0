@@ -1,9 +1,10 @@
-﻿using DermaClinic.Web.Domain.ClinicalHistoryAggregate;
+using DermaClinic.Web.Domain.ClinicalHistoryAggregate;
 
 namespace DermaClinic.Web.Features.ClinicalHistory;
 
 public sealed record PatientDto(
     int Id,
+    string PatientCode,
     string DocumentNumber,
     string DocumentType,
     string FullName,
@@ -21,6 +22,7 @@ public sealed record PatientDto(
 {
     public static PatientDto From(Patient p) => new(
         Id             : p.Id,
+        PatientCode    : p.PatientCode,
         DocumentNumber : p.DocumentNumber,
         DocumentType   : p.DocumentType.ToString(),
         FullName       : p.FullName,

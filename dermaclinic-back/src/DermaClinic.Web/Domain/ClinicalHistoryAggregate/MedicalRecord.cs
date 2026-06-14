@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using Ardalis.SharedKernel;
 
 namespace DermaClinic.Web.Domain.ClinicalHistoryAggregate;
@@ -32,6 +32,7 @@ public class MedicalRecord : EntityBase, IAggregateRoot
 
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; private set; }
+    public int? EditedByUserId { get; private set; }
 
     // Navigation
     public Patient Patient { get; private set; } = null!;
@@ -66,7 +67,8 @@ public class MedicalRecord : EntityBase, IAggregateRoot
     public void Update(
         string? personalHistory, string? familyHistory, string? knownAllergies,
         string? currentMedications, bool isAtopic, bool hasPhotodermatosis, bool smoker,
-        bool consentSigned, DateOnly? consentDate, string? additionalNotes)
+        bool consentSigned, DateOnly? consentDate, string? additionalNotes,
+        int? editedByUserId = null)
     {
         PersonalPathologicalHistory = personalHistory?.Trim();
         FamilyDermatologicalHistory = familyHistory?.Trim();
@@ -79,5 +81,6 @@ public class MedicalRecord : EntityBase, IAggregateRoot
         ConsentDate                 = consentDate;
         AdditionalNotes             = additionalNotes?.Trim();
         UpdatedAt                   = DateTime.UtcNow;
+        EditedByUserId              = null;
     }
 }

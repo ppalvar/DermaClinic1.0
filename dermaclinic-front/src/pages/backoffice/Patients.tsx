@@ -1,9 +1,10 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { getPatients } from "../../services/clinicalHistoryService";
+import { getPatients, createPatient } from "../../services/clinicalHistoryService";
 import LoadingSpinner from "../../components/shared/LoadingSpinner";
 import PatientsTable from "../../components/backoffice/patients/PatientsTable";
+import NewPatientForm from "../../components/backoffice/patients/NewPatientForm";
 import { usePageTitle } from "../../components/layout/BackofficeLayout";
 import type { Patient } from "../../types/clinical";
 
@@ -15,12 +16,17 @@ export default function Patients() {
     const [loading, setLoading] = useState(true);
     const [patients, setPatients] = useState<Patient[]>([]);
     const [search, setSearch] = useState("");
+    const [showNew, setShowNew] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const [saveError, setSaveError] = useState<string | null>(null);
 
-    useEffect(() => {
+    const loadPatients = () => {
         getPatients()
             .then(setPatients)
             .finally(() => setLoading(false));
-    }, []);
+    };
+
+    useEffect(() => { loadPatients(); }, []);
 
     const filtered = patients.filter(p =>
         p.fullName.toLowerCase().includes(search.toLowerCase()) ||
@@ -39,16 +45,39 @@ export default function Patients() {
                         placeholder={t("patients.searchPlaceholder")}
                         value={search}
                         onChange={e => setSearch(e.target.value)}
-                        style={{
-                            padding: "0.4rem 0.7rem",
-                            border: "1px solid rgba(0,0,0,0.15)",
-                            borderRadius: 6,
-                            fontSize: "var(--text-sm)",
-                            width: 220,
-                        }}
+                        className="patients-search-input"
                     />
+                    <button
+                        className="btn btn--primary"
+                        style={{ fontSize: "var(--text-xs)", padding: "0.45rem 1rem", whiteSpace: "nowrap" }}
+                        onClick={() => setShowNew(true)}
+                    >
+                        + {t("patients.newPatient")}
+                    </button>
                 </div>
             </div>
+
+            {showNew && (
+                <div className="ph-modal-overlay">
+                    <div className="ph-modal-box">
+                        <NewPatientForm
+                            onSubmit={async (payload) => {
+                                setSaving(true); setSaveError(null);
+                                try {
+                                    const p = await createPatient(payload);
+                                    setShowNew(false);
+                                    navigate(`/backoffice/patients/${p.id}`);
+                                } catch (e) {
+                                    setSaveError(`${t("patients.errorSave")} ${(e as Error).message}`);
+                                } finally { setSaving(false); }
+                            }}
+                            onCancel={() => setShowNew(false)}
+                            saving={saving}
+                            error={saveError}
+                        />
+                    </div>
+                </div>
+            )}
 
             <PatientsTable
                 patients={filtered}

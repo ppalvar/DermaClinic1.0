@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using Ardalis.SharedKernel;
 
 namespace DermaClinic.Web.Domain.ClinicalHistoryAggregate;
@@ -32,5 +32,14 @@ public class DiagnosisCatalog : EntityBase, IAggregateRoot
             Description = description?.Trim(),
             IsActive    = true
         };
+    }
+
+    public void Update(string name, DiagnosisCategory category, string? icdCode, string? description, bool isActive)
+    {
+        Name        = name.Trim();
+        Category    = category;
+        IcdCode     = icdCode?.Trim();
+        Description = description?.Trim();
+        IsActive    = isActive;
     }
 }

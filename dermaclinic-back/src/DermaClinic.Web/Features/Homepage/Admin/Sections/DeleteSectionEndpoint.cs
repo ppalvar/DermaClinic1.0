@@ -7,7 +7,7 @@ namespace DermaClinic.Web.Features.Homepage.Admin.Sections;
 
 public sealed class DeleteSectionRequest { public int Id { get; init; } }
 
-/// <summary>DELETE /homepage/{id} â€“ deletes section and all child items. Admin only.</summary>
+/// <summary>DELETE /homepage/{id} - deletes section and all child items. Admin only.</summary>
 public sealed class DeleteSectionEndpoint(IRepository<HomepageSection> repo)
   : Endpoint<DeleteSectionRequest, Results<NoContent, NotFound>>
 {

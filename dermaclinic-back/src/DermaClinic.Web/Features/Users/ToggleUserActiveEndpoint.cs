@@ -7,7 +7,7 @@ namespace DermaClinic.Web.Features.Users;
 
 public sealed class ToggleUserActiveRequest { public int Id { get; init; } }
 
-/// <summary>PATCH /users/{id}/toggle-active â€“ flips IsActive. Admin only.</summary>
+/// <summary>PATCH /users/{id}/toggle-active - flips IsActive. Admin only.</summary>
 public sealed class ToggleUserActiveEndpoint(IRepository<User> repo)
   : Endpoint<ToggleUserActiveRequest, Results<Ok<UserDto>, NotFound>>
 {

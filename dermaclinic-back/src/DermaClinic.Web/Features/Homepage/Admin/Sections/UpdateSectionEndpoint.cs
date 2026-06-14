@@ -11,7 +11,7 @@ public sealed class UpdateSectionRequest : SectionRequest
   public int Id { get; init; }
 }
 
-/// <summary>PUT /homepage/{id} â€“ updates section metadata. Admin only.</summary>
+/// <summary>PUT /homepage/{id} - updates section metadata. Admin only.</summary>
 public sealed class UpdateSectionEndpoint(IRepository<HomepageSection> repo)
   : Endpoint<UpdateSectionRequest, Results<Ok<HomepageSectionDto>, NotFound, ValidationProblem>>
 {

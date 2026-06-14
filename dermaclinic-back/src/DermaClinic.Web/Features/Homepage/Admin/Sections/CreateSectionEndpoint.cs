@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace DermaClinic.Web.Features.Homepage.Admin.Sections;
 
-/// <summary>POST /homepage â€“ creates a new section. Admin only.</summary>
+/// <summary>POST /homepage - creates a new section. Admin only.</summary>
 public sealed class CreateSectionEndpoint(IRepository<HomepageSection> repo)
   : Endpoint<SectionRequest, Results<Created<HomepageSectionDto>, ValidationProblem>>
 {

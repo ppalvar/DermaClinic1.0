@@ -1,4 +1,4 @@
-﻿using Ardalis.GuardClauses;
+using Ardalis.GuardClauses;
 using DermaClinic.Web.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,6 +11,9 @@ public static class InfrastructureServiceExtensions
     ConfigurationManager config,
     ILogger logger)
   {
+    // File storage (swap LocalFileService with a cloud implementation in production)
+    services.AddScoped<DermaClinic.Web.Infrastructure.Services.IFileService,
+                       DermaClinic.Web.Infrastructure.Services.LocalFileService>();
     var connectionString = config.GetConnectionString("AppDb_Postgres");
     Guard.Against.Null(connectionString, message: "AppDb connection string is required. Run via Aspire.");
 

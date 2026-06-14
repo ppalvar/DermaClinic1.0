@@ -17,12 +17,12 @@ public static class SeedData
         await SeedMockPatientsAsync(db, logger);
     }
 
-    // â”€â”€ Admin user â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    //  Admin user 
     private static async Task SeedAdminUserAsync(AppDbContext db, ILogger logger)
     {
         if (await db.Set<User>().AnyAsync(u => u.Role == Role.Admin))
         {
-            logger.LogInformation("Admin user already exists â€“ skipping seed.");
+            logger.LogInformation("Admin user already exists - skipping seed.");
             return;
         }
 
@@ -37,7 +37,7 @@ public static class SeedData
         logger.LogInformation("Password: {Password}", password);
     }
 
-    // â”€â”€ Homepage â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    //  Homepage 
     private static async Task SeedHomepageAsync(AppDbContext db, ILogger logger)
     {
         if (await db.Set<HomepageSection>().AnyAsync())
@@ -90,12 +90,12 @@ public static class SeedData
         logger.LogInformation("Homepage sections seeded.");
     }
 
-    // â”€â”€ Diagnosis catalog â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    //  Diagnosis catalog 
     private static async Task SeedDiagnosisCatalogAsync(AppDbContext db, ILogger logger)
     {
         if (await db.Set<DiagnosisCatalog>().AnyAsync())
         {
-            logger.LogInformation("DiagnosisCatalog already seeded â€“ skipping.");
+            logger.LogInformation("DiagnosisCatalog already seeded - skipping.");
             return;
         }
 
@@ -128,12 +128,12 @@ public static class SeedData
         logger.LogInformation("Seeded {Count} diagnoses.", diagnoses.Length);
     }
 
-    // â”€â”€ Medications â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    //  Medications 
     private static async Task SeedMedicationsAsync(AppDbContext db, ILogger logger)
     {
         if (await db.Set<Medication>().AnyAsync())
         {
-            logger.LogInformation("Medications already seeded â€“ skipping.");
+            logger.LogInformation("Medications already seeded - skipping.");
             return;
         }
 
@@ -189,19 +189,19 @@ public static class SeedData
         logger.LogInformation("Seeded {Count} medications (including 2 compounds).", simple.Length + 2);
     }
 
-    // â”€â”€ Mock patients & visits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    //  Mock patients & visits 
     private static async Task SeedMockPatientsAsync(AppDbContext db, ILogger logger)
     {
         if (await db.Set<Patient>().AnyAsync())
         {
-            logger.LogInformation("Patients already seeded â€“ skipping.");
+            logger.LogInformation("Patients already seeded - skipping.");
             return;
         }
 
         var adminUser = await db.Set<User>().FirstAsync(u => u.Role == Role.Admin);
         var adminId = adminUser.Id;
 
-        // â”€â”€ Patient 1: MarÃ­a FernÃ¡ndez â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  Patient 1: Mari­a Fernandez 
         var maria = Patient.Create("12345678", DocumentType.CI, "Maria Fernandez Lopez",
             new DateOnly(1985, 3, 14), BiologicalSex.Female,
             email: "maria.fernandez@gmail.com", phone: "099123456",
@@ -227,9 +227,9 @@ public static class SeedData
 
         var visit1 = Visit.Create(mariaRecord.Id, new DateOnly(2024, 8, 10),
             VisitType.FirstConsultation,
-            "Consulta por acne facial severo de 2 aÃ±os de evolucion",
+            "Consulta por acne facial severo de 2 años de evolucion",
             adminId, adminId,
-            symptomDuration: "2 aÃ±os",
+            symptomDuration: "2 años",
             generalExamination: "Paciente en buen estado general. Sin adenopatias.",
             assessmentAndPlan: "Acne nodular severo. Se indica isotretinoin sistemico y cuidados locales.");
         db.Set<Visit>().Add(visit1);
@@ -264,7 +264,7 @@ public static class SeedData
             isAbnormal: false));
         await db.SaveChangesAsync();
 
-        // â”€â”€ Patient 2: Carlos SuÃ¡rez â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  Patient 2: Carlos Suarez 
         var carlos = Patient.Create("87654321", DocumentType.CI, "Carlos Suarez Morales",
             new DateOnly(1972, 7, 22), BiologicalSex.Male,
             email: "csuarez@outlook.com", phone: "091234567",
@@ -311,7 +311,7 @@ public static class SeedData
             isAbnormal: true));
         await db.SaveChangesAsync();
 
-        // â”€â”€ Patient 3: Sofia RodrÃ­guez â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        //  Patient 3: Sofia Rodriguez 
         var sofia = Patient.Create("55556789", DocumentType.CI, "Sofia Rodriguez Perez",
             new DateOnly(1995, 11, 30), BiologicalSex.Female,
             email: "sofia.rodriguez@gmail.com", phone: "098765432",
@@ -331,9 +331,9 @@ public static class SeedData
 
         var visitSofia = Visit.Create(sofiaRecord.Id, new DateOnly(2025, 3, 15),
             VisitType.FirstConsultation,
-            "Manchas blancas en manos y cuello desde hace 1 aÃ±o",
+            "Manchas blancas en manos y cuello desde hace 1 año",
             adminId, adminId,
-            symptomDuration: "1 aÃ±o",
+            symptomDuration: "1 año",
             generalExamination: "Paciente en buen estado. Manchas hipopigmentadas en dorso de manos y cuello.",
             dermoscopicFindings: "White glow con Wood lamp positivo. Sin patron inflamatorio.",
             assessmentAndPlan: "Vitiligo no segmentario. Inicio de tratamiento topico inmunomodulador.");

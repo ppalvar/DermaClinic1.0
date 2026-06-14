@@ -11,7 +11,7 @@ public sealed class CreateItemRequest : ItemRequest
   public int SectionId { get; init; }
 }
 
-/// <summary>POST /homepage/{sectionId}/items â€“ adds an item to a section. Admin only.</summary>
+/// <summary>POST /homepage/{sectionId}/items - adds an item to a section. Admin only.</summary>
 public sealed class CreateItemEndpoint(IRepository<HomepageSection> repo)
   : Endpoint<CreateItemRequest, Results<Created<HomepageItemDto>, NotFound, ValidationProblem>>
 {

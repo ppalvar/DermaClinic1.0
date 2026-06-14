@@ -27,7 +27,7 @@ public class HomepageItem : EntityBase
   [MaxLength(80)]
   public string? CssVariant { get; private set; }
 
-  // Navigation â€“ EF Core only
+  // Navigation - EF Core only
   public HomepageSection? HomepageSection { get; private set; }
 
   private HomepageItem() { }

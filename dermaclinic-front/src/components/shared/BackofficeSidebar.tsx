@@ -1,4 +1,4 @@
-﻿import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -33,9 +33,15 @@ export default function BackofficeSidebar({ isOpen, onClose }: BackofficeSidebar
             groupLabel: t("sidebar.management"),
             items: [
                 { to: "/backoffice/appointments", label: t("sidebar.appointments"), roles: ["Admin", "Doctor"] },
-                { to: "/backoffice/patients", label: t("sidebar.patients"), roles: ["Admin", "Doctor"] },
                 { to: "/backoffice/homepage", label: t("sidebar.homepage"), roles: ["Admin"] },
                 { to: "/backoffice/users", label: t("sidebar.users"), roles: ["Admin"] },
+            ],
+        },
+        {
+            groupLabel: t("sidebar.clinicalHistory"),
+            items: [
+                { to: "/backoffice/patients", label: t("sidebar.patients"), roles: ["Admin", "Doctor"] },
+                { to: "/backoffice/nomenclators", label: t("sidebar.nomenclators"), roles: ["Admin"] },
             ],
         },
     ];

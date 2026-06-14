@@ -9,7 +9,7 @@ namespace DermaClinic.Web.Features.ClinicalHistory;
 
 public sealed class GetVisitsRequest { public int MedicalRecordId { get; init; } }
 
-/// <summary>GET /clinical/medical-records/{medicalRecordId}/visits â€” paginated visit list.</summary>
+/// <summary>GET /clinical/medical-records/{medicalRecordId}/visits - paginated visit list.</summary>
 public sealed class GetVisitsEndpoint(AppDbContext db)
     : Endpoint<GetVisitsRequest, Results<Ok<IReadOnlyList<VisitDto>>, NotFound>>
 {

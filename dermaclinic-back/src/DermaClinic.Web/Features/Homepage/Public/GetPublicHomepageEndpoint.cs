@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace DermaClinic.Web.Features.Homepage.Public;
 
-/// <summary>GET /homepage/public â€“ returns all published sections for the public home page.</summary>
+/// <summary>GET /homepage/public - returns all published sections for the public home page.</summary>
 public sealed class GetPublicHomepageEndpoint(IReadRepository<HomepageSection> repo)
   : EndpointWithoutRequest<Ok<IReadOnlyList<HomepageSectionDto>>>
 {

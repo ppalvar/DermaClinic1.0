@@ -4,7 +4,7 @@
 var sqlServer = builder.AddSqlServer("sqlserver")
   .WithLifetime(ContainerLifetime.Persistent);
 
-var appDb = sqlServer.AddDatabase("AppDb_Postgres");
+var appDb = sqlServer.AddDatabase("AppDb-Postgres");
 
 // Register the API project and link the DB
 builder.AddProject<Projects.DermaClinic_Web>("web")

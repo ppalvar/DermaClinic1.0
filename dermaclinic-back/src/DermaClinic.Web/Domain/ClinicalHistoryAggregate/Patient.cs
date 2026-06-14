@@ -1,11 +1,15 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using Ardalis.SharedKernel;
 
 namespace DermaClinic.Web.Domain.ClinicalHistoryAggregate;
 
-/// <summary>Demographic data for a person receiving care. One patient â†’ one MedicalRecord.</summary>
+/// <summary>Demographic data for a person receiving care. One patient -> one MedicalRecord.</summary>
 public class Patient : EntityBase, IAggregateRoot
 {
+    /// <summary>Auto-generated unique legal code. Format: PAC-XXXXXX (6 uppercase alphanumeric chars). Never editable.</summary>
+    [Required, MaxLength(12)]
+    public string PatientCode { get; private set; } = string.Empty;
+
     [Required, MaxLength(20)]
     public string DocumentNumber { get; private set; } = string.Empty;
 
@@ -36,11 +40,22 @@ public class Patient : EntityBase, IAggregateRoot
 
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; private set; }
+    public int? EditedByUserId { get; private set; }
 
     // Navigation
     public MedicalRecord? MedicalRecord { get; private set; }
 
     private Patient() { }
+
+    private static string GeneratePatientCode()
+    {
+        const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        var rng = System.Security.Cryptography.RandomNumberGenerator.Create();
+        var bytes = new byte[6];
+        rng.GetBytes(bytes);
+        var code = new string(bytes.Select(b => chars[b % chars.Length]).ToArray());
+        return $"PAC-{code}";
+    }
 
     public static Patient Create(
         string documentNumber, DocumentType documentType,
@@ -51,6 +66,7 @@ public class Patient : EntityBase, IAggregateRoot
     {
         return new Patient
         {
+            PatientCode    = GeneratePatientCode(),
             DocumentNumber = documentNumber.Trim(),
             DocumentType   = documentType,
             FullName       = fullName.Trim(),
@@ -68,7 +84,8 @@ public class Patient : EntityBase, IAggregateRoot
 
     public void Update(
         string fullName, string? email, string? phone, string? address,
-        string? occupation, SkinPhototype? skinPhototype, string? referredBy)
+        string? occupation, SkinPhototype? skinPhototype, string? referredBy,
+        int? editedByUserId = null)
     {
         FullName      = fullName.Trim();
         Email         = email?.Trim().ToLowerInvariant();
@@ -77,6 +94,7 @@ public class Patient : EntityBase, IAggregateRoot
         Occupation    = occupation?.Trim();
         SkinPhototype = skinPhototype;
         ReferredBy    = referredBy?.Trim();
+        EditedByUserId = editedByUserId;
         UpdatedAt     = DateTime.UtcNow;
     }
 }

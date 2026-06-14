@@ -24,7 +24,7 @@ public sealed record LoginResponse(
 
 //  Endpoint 
 
-/// <summary>POST /auth/login â€“ validates credentials and returns a signed JWT.</summary>
+/// <summary>POST /auth/login - validates credentials and returns a signed JWT.</summary>
 public sealed class LoginEndpoint(
   IReadRepository<User> users,
   JwtService jwtService)

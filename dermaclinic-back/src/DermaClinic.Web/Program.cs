@@ -1,4 +1,4 @@
-﻿using FastEndpoints;
+using FastEndpoints;
 using FastEndpoints.Swagger;
 using DermaClinic.Web.Configurations;
 using Serilog;
@@ -23,6 +23,7 @@ builder.Services
 var app = builder.Build();
 
 app.UseCors();
+app.UseStaticFiles();   // serves /uploads/* for local image storage
 
 await app.UseAppMiddlewareAndSeedDatabase();
 

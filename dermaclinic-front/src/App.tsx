@@ -1,4 +1,4 @@
-﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { LanguageProvider } from "./context/LanguageContext";
 
@@ -13,6 +13,7 @@ import HomepagePage from "./pages/backoffice/HomepagePage";
 import Users from "./pages/backoffice/Users";
 import Patients from "./pages/backoffice/Patients";
 import PatientHistory from "./pages/backoffice/PatientHistory";
+import Nomenclators from "./pages/backoffice/Nomenclators";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
 
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
                                 <Route path="/backoffice/users" element={<Users />} />
                                 <Route path="/backoffice/patients" element={<Patients />} />
                                 <Route path="/backoffice/patients/:id" element={<PatientHistory />} />
+                                <Route path="/backoffice/nomenclators" element={<Nomenclators />} />
                             </Route>
                         </Route>
 

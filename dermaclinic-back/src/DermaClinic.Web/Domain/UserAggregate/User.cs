@@ -18,7 +18,7 @@ public class User : EntityBase, IAggregateRoot
 
   public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
 
-  /// <summary>BCrypt hash â€“ never exposed in DTOs.</summary>
+  /// <summary>BCrypt hash - never exposed in DTOs.</summary>
   [MaxLength(100)]
   public string? PasswordHash { get; private set; }
 

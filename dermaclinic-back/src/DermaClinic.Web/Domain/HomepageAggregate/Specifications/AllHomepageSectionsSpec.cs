@@ -2,7 +2,7 @@
 
 namespace DermaClinic.Web.Domain.HomepageAggregate.Specifications;
 
-/// <summary>Returns ALL sections (including drafts) with all items â€“ for back-office use.</summary>
+/// <summary>Returns ALL sections (including drafts) with all items - for back-office use.</summary>
 public sealed class AllHomepageSectionsSpec : Specification<HomepageSection>
 {
   public AllHomepageSectionsSpec()

@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DermaClinic.Web.Features.ClinicalHistory;
 
-/// <summary>POST /clinical/medical-records/{medicalRecordId}/visits â€” create a new visit entry.</summary>
+/// <summary>POST /clinical/medical-records/{medicalRecordId}/visits - create a new visit entry.</summary>
 public sealed class CreateVisitEndpoint(AppDbContext db)
     : Endpoint<CreateVisitRequest, Results<Ok<VisitDto>, NotFound, ValidationProblem>>
 {

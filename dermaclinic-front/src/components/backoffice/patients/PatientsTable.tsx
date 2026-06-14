@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import type { Patient } from "../../../types/clinical";
 
@@ -24,7 +24,7 @@ export default function PatientsTable({ patients, onViewMore }: PatientsTablePro
             <table className="bo-table">
                 <thead>
                     <tr>
-                        <th>{t("patients.colId")}</th>
+                        <th>{t("patients.colCode")}</th>
                         <th>{t("patients.colName")}</th>
                         <th>{t("patients.colDocument")}</th>
                         <th>{t("patients.colAge")}</th>
@@ -48,8 +48,8 @@ export default function PatientsTable({ patients, onViewMore }: PatientsTablePro
                     ) : (
                         patients.map(p => (
                             <tr key={p.id}>
-                                <td style={{ color: "rgba(44,44,44,0.35)", fontSize: "var(--text-xs)" }}>
-                                    #{p.id}
+                                <td style={{ fontFamily: "monospace", fontSize: "var(--text-xs)", fontWeight: 700, color: "var(--color-secondary)", letterSpacing: "0.04em" }}>
+                                    {p.patientCode}
                                 </td>
                                 <td><strong>{p.fullName}</strong></td>
                                 <td style={{ fontSize: "var(--text-xs)" }}>

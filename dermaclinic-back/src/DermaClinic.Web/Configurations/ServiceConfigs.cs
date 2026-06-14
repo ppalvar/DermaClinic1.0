@@ -41,7 +41,7 @@ public static class ServiceConfigs
 
     services.AddAuthorization();
 
-    //  CORS â€“ allow any origin in dev; tighten in production 
+    //  CORS - allow any origin in dev; tighten in production 
     services.AddCors(opts =>
       opts.AddDefaultPolicy(policy =>
       {

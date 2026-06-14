@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DermaClinic.Web.Features.ClinicalHistory;
 
-/// <summary>GET /clinical/patients â€” list all patients with summary info.</summary>
+/// <summary>GET /clinical/patients - list all patients with summary info.</summary>
 public sealed class GetPatientsEndpoint(AppDbContext db)
     : EndpointWithoutRequest<Ok<IReadOnlyList<PatientDto>>>
 {

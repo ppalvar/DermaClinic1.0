@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace DermaClinic.Web.Features.Homepage.Admin.Sections;
 
-/// <summary>GET /homepage â€“ all sections (including drafts). Admin only.</summary>
+/// <summary>GET /homepage - all sections (including drafts). Admin only.</summary>
 public sealed class GetAllSectionsEndpoint(IReadRepository<HomepageSection> repo)
   : EndpointWithoutRequest<Ok<IReadOnlyList<HomepageSectionDto>>>
 {

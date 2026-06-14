@@ -1,18 +1,18 @@
-﻿import api from './api';
+import api from './api';
 import type {
     Patient, PatientDetail, Visit,
     Medication, DiagnosisCatalogEntry,
     CreateVisitPayload,
 } from '../types/clinical';
 
-// â”€â”€ Patients â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+//  Patients 
 export const getPatients = (): Promise<Patient[]> =>
     api.get<Patient[]>('/clinical/patients').then(r => r.data);
 
 export const getPatient = (id: number): Promise<PatientDetail> =>
     api.get<PatientDetail>(`/clinical/patients/${id}`).then(r => r.data);
 
-// â”€â”€ Visits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+//  Visits 
 export const getVisits = (medicalRecordId: number): Promise<Visit[]> =>
     api.get<Visit[]>(`/clinical/medical-records/${medicalRecordId}/visits`).then(r => r.data);
 
@@ -22,9 +22,23 @@ export const createVisit = (
 ): Promise<Visit> =>
     api.post<Visit>(`/clinical/medical-records/${medicalRecordId}/visits`, payload).then(r => r.data);
 
-// â”€â”€ Catalogs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+//  Catalogs 
 export const getMedications = (): Promise<Medication[]> =>
     api.get<Medication[]>('/clinical/medications').then(r => r.data);
 
 export const getDiagnosisCatalog = (): Promise<DiagnosisCatalogEntry[]> =>
     api.get<DiagnosisCatalogEntry[]>('/clinical/diagnoses').then(r => r.data);
+
+// Patients CRUD
+export const createPatient = (payload: import('../types/clinical').CreatePatientPayload): Promise<import('../types/clinical').PatientDetail> =>
+    api.post<import('../types/clinical').PatientDetail>('/clinical/patients', payload).then(r => r.data);
+
+export const updatePatient = (id: number, payload: import('../types/clinical').UpdatePatientPayload): Promise<import('../types/clinical').PatientDetail> =>
+    api.put<import('../types/clinical').PatientDetail>(`/clinical/patients/${id}`, payload).then(r => r.data);
+
+export const createMedicalRecord = (patientId: number, payload: import('../types/clinical').CreateMedicalRecordPayload): Promise<import('../types/clinical').PatientDetail> =>
+    api.post<import('../types/clinical').PatientDetail>(`/clinical/patients/${patientId}/medical-record`, payload).then(r => r.data);
+
+// Image upload
+export const uploadStudyImage = (studyId: number, base64Data: string, fileName: string, contentType: string): Promise<{ studyId: number; attachmentUrl: string }> =>
+    api.post(`/clinical/studies/${studyId}/image`, { studyId, base64Data, fileName, contentType }).then(r => r.data);

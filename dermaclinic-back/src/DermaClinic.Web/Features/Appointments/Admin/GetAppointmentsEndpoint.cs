@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DermaClinic.Web.Features.Appointments.Admin;
 
-/// <summary>GET /appointments â€“ returns all requests ordered by createdAt desc. Admin or Doctor.</summary>
+/// <summary>GET /appointments - returns all requests ordered by createdAt desc. Admin or Doctor.</summary>
 public sealed class GetAppointmentsEndpoint(AppDbContext db)
   : EndpointWithoutRequest<Ok<IReadOnlyList<AppointmentDto>>>
 {

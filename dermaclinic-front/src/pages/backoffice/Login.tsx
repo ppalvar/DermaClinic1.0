@@ -31,12 +31,12 @@ export default function Login() {
     };
 
     return (
-        <div className="bo-login-shell">
-            <div className="bo-login-card">
-                <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "0.5rem" }}>
-                    <LanguageSwitcher variant="dark" />
-                </div>
 
+        <div className="bo-login-shell">
+            <div style={{ position: "fixed", top: 10, right: 10 }}>
+                <LanguageSwitcher variant="light" />
+            </div>
+            <div className="bo-login-card">
                 <Link to="/" className="bo-login-brand">
                     <span className="bo-login-brand__icon">&#10022;</span>
                     <span className="bo-login-brand__name">DermaClinic</span>

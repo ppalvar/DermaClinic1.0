@@ -46,7 +46,7 @@ public sealed record MultiLanguageText
     return _values.Values.FirstOrDefault() ?? string.Empty;
   }
 
-  /// <summary>Non-destructive update â€“ returns a new instance with the given language set.</summary>
+  /// <summary>Non-destructive update - returns a new instance with the given language set.</summary>
   public MultiLanguageText With(string languageCode, string value)
   {
     var copy = new Dictionary<string, string>(_values, StringComparer.OrdinalIgnoreCase)

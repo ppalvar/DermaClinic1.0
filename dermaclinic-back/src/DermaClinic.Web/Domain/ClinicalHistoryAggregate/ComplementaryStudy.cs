@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using Ardalis.SharedKernel;
 
 namespace DermaClinic.Web.Domain.ClinicalHistoryAggregate;
@@ -33,6 +33,11 @@ public class ComplementaryStudy : EntityBase
     public Visit Visit { get; private set; } = null!;
 
     private ComplementaryStudy() { }
+
+    public void SetAttachmentUrl(string url)
+    {
+        AttachmentUrl = url?.Trim();
+    }
 
     public static ComplementaryStudy Create(int visitId, StudyType studyType, string name,
         int createdByUserId, DateOnly? orderedDate = null, DateOnly? resultDate = null,

@@ -8,7 +8,7 @@ namespace DermaClinic.Web.Features.ClinicalHistory;
 
 public sealed class GetPatientRequest { public int Id { get; init; } }
 
-/// <summary>GET /clinical/patients/{id} â€” get a single patient with their full medical record.</summary>
+/// <summary>GET /clinical/patients/{id} - get a single patient with their full medical record.</summary>
 public sealed class GetPatientEndpoint(AppDbContext db)
     : Endpoint<GetPatientRequest, Results<Ok<PatientDetailDto>, NotFound>>
 {

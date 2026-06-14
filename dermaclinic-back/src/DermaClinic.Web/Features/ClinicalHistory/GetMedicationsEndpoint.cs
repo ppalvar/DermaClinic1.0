@@ -10,12 +10,34 @@ public sealed record MedicationDto(
     int Id, string GenericName, string? CommercialName,
     string Form, string? DefaultConcentration,
     bool IsCompound, string? Notes,
-    List<MedicationIngredientDto> Ingredients);
+    List<MedicationIngredientDto> Ingredients)
+{
+    public static MedicationDto From(Medication medication)
+    {
+        return new(medication.Id,
+                    medication.GenericName,
+                    medication.CommercialName,
+                    medication.Form.ToString(),
+                    medication.DefaultConcentration,
+                    medication.IsCompound,
+                    medication.Notes,
+                    medication.Ingredients.Select(MedicationIngredientDto.From).ToList());
+    }
+}
 
 public sealed record MedicationIngredientDto(
-    int Id, string ActiveSubstance, string? Concentration, string? Notes);
+    int Id, string ActiveSubstance, string? Concentration, string? Notes)
+{
+    public static MedicationIngredientDto From(MedicationIngredient ingredient)
+    {
+        return new(ingredient.Id,
+                    ingredient.ActiveSubstance,
+                    ingredient.Concentration,
+                    ingredient.Notes);
+    }
+}
 
-/// <summary>GET /clinical/medications â€” returns the active medication catalog.</summary>
+/// <summary>GET /clinical/medications - returns the active medication catalog.</summary>
 public sealed class GetMedicationsEndpoint(AppDbContext db)
     : EndpointWithoutRequest<Ok<IReadOnlyList<MedicationDto>>>
 {

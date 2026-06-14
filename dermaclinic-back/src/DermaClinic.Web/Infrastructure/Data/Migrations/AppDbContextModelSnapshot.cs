@@ -274,6 +274,9 @@ namespace DermaClinic.Web.Infrastructure.Data.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
+                    b.Property<int?>("EditedByUserId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("FamilyDermatologicalHistory")
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
@@ -418,6 +421,9 @@ namespace DermaClinic.Web.Infrastructure.Data.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
+                    b.Property<int?>("EditedByUserId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Email")
                         .HasMaxLength(254)
                         .HasColumnType("character varying(254)");
@@ -430,6 +436,11 @@ namespace DermaClinic.Web.Infrastructure.Data.Migrations
                     b.Property<string>("Occupation")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<string>("PatientCode")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)");
 
                     b.Property<string>("Phone")
                         .HasMaxLength(50)
@@ -452,6 +463,9 @@ namespace DermaClinic.Web.Infrastructure.Data.Migrations
                         .IsUnique();
 
                     b.HasIndex("FullName");
+
+                    b.HasIndex("PatientCode")
+                        .IsUnique();
 
                     b.ToTable("Patient", (string)null);
                 });

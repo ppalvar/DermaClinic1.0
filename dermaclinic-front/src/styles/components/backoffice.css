@@ -154,7 +154,7 @@
   .bo-content  { margin-left: 0; }
   .bo-mobile-toggle { display: flex; }
 }
-/* â”€â”€ Clinical History badges â”€â”€ */
+/*  Clinical History badges  */
 .bo-badge { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.5rem; border-radius: 99px; font-size: var(--text-xs); font-weight: 600; white-space: nowrap; }
 .bo-badge--neutral   { background: rgba(0,0,0,0.06); color: rgba(44,44,44,0.75); }
 .bo-badge--confirmed { background: rgba(16,185,129,0.12); color: rgb(4,120,87); }
@@ -163,3 +163,68 @@
 .bo-badge--warning   { background: rgba(251,191,36,0.15); color: rgb(120,80,0); }
 .bo-badge--admin     { background: rgba(99,102,241,0.12); color: rgb(67,56,202); }
 .bo-badge--primary-dx { background: rgba(16,185,129,0.18); color: rgb(4,120,87); font-weight: 700; }
+/*  Patients: search input  */
+.patients-search-input {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  width: 220px;
+  font-family: var(--font-ui);
+}
+.patients-search-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(42,123,111,0.12);
+}
+
+/*  PatientHistory: info card  */
+.ph-info-card {
+  background: white;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 7px;
+  padding: 0.5rem 0.7rem;
+}
+.ph-info-card--danger {
+  background: rgba(220,38,38,0.06);
+  border-color: rgba(220,38,38,0.2);
+}
+.ph-info-card__label {
+  margin: 0 0 0.15rem;
+  font-size: var(--text-xs);
+  opacity: 0.55;
+}
+.ph-info-card__value {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+.ph-info-card--danger .ph-info-card__value {
+  color: rgb(185,28,28);
+}
+
+/*  PatientHistory: modal overlay  */
+.ph-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.ph-modal-box {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 680px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+/*  StartClinicHistoryForm  */
+.ph-start-history-form {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-mist);
+}

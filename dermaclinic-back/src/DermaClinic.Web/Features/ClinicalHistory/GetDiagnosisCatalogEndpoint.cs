@@ -7,9 +7,19 @@ using Microsoft.EntityFrameworkCore;
 namespace DermaClinic.Web.Features.ClinicalHistory;
 
 public sealed record DiagnosisCatalogDto(
-    int Id, string Name, string? IcdCode, string Category, string? Description);
+    int Id, string Name, string? IcdCode, string Category, string? Description)
+{
+    public static DiagnosisCatalogDto From(DiagnosisCatalog diagnosisCatalog)
+    {
+        return new(diagnosisCatalog.Id,
+                    diagnosisCatalog.Name,
+                    diagnosisCatalog.IcdCode,
+                    diagnosisCatalog.Category.ToString(),
+                    diagnosisCatalog.Description);
+    } 
+}
 
-/// <summary>GET /clinical/diagnoses â€” returns active diagnosis catalog.</summary>
+/// <summary>GET /clinical/diagnoses - returns active diagnosis catalog.</summary>
 public sealed class GetDiagnosisCatalogEndpoint(AppDbContext db)
     : EndpointWithoutRequest<Ok<IReadOnlyList<DiagnosisCatalogDto>>>
 {
