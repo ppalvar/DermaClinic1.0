@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
-import LanguageSwitcher from "./LanguageSwitcher";
 import type { BackofficeSidebarProps, UserRole } from "../../types";
 import { getStoredUser } from "../../services/authService";
 
@@ -53,14 +52,14 @@ export default function BackofficeSidebar({ isOpen, onClose }: BackofficeSidebar
         <>
             {isOpen && (
                 <div
-                    style={{ position: "fixed", inset: 0, zIndex: 499, background: "rgba(0,0,0,0.4)" }}
+                    className="bo-sidebar__overlay"
                     onClick={onClose}
                 />
             )}
 
             <aside className={`bo-sidebar ${isOpen ? "bo-sidebar--open" : ""}`}>
                 <a href="/" className="bo-sidebar__brand">
-                    <span style={{ fontSize: "var(--text-lg)", color: "var(--color-primary)" }}>&#10022;</span>
+                    <span className="bo-sidebar__brand-icon">&#10022;</span>
                     <span className="bo-sidebar__brand-text">DermaClinic</span>
                     <span className="bo-sidebar__badge">{user?.role || "User"}</span>
                 </a>
@@ -93,8 +92,7 @@ export default function BackofficeSidebar({ isOpen, onClose }: BackofficeSidebar
 
                 <div className="bo-sidebar__footer">
                     <button
-                        className="bo-sidebar__back-link"
-                        style={{ background: "none", border: "none", cursor: "pointer", width: "100%", textAlign: "left" }}
+                        className="bo-sidebar__back-link bo-sidebar__logout-btn"
                         onClick={logout}
                     >
                         {t("sidebar.signOut")}

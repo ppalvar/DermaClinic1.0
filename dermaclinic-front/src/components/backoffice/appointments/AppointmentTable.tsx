@@ -1,4 +1,4 @@
-﻿import { type ChangeEvent } from "react";
+import { Fragment, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import AppointmentDetailRow from "./AppointmentDetailRow";
@@ -63,17 +63,13 @@ export default function AppointmentTable({
                             </tr>
                         ) : (
                             appointments.map((a) => (
-                                <>
-                                    <tr key={a.id}>
-                                        <td style={{ color: "rgba(44,44,44,0.35)", fontSize: "var(--text-xs)" }}>
-                                            #{a.id}
-                                        </td>
+                                <Fragment key={a.id}>
+                                    <tr>
+                                        <td className="bo-table__id-cell">#{a.id}</td>
                                         <td><strong>{a.fullName}</strong></td>
                                         <td>{a.email}</td>
                                         <td>{format(new Date(a.preferredDate), "dd MMM yyyy")}</td>
-                                        <td style={{ fontFamily: "var(--font-ui)", fontSize: "var(--text-xs)" }}>
-                                            {a.preferredTimeSlot}
-                                        </td>
+                                        <td className="bo-table__time-cell">{a.preferredTimeSlot}</td>
                                         <td>
                                             <select
                                                 className="bo-status-select"
@@ -85,7 +81,7 @@ export default function AppointmentTable({
                                                 {STATUSES.map((s) => <option key={s}>{s}</option>)}
                                             </select>
                                         </td>
-                                        <td style={{ fontSize: "var(--text-xs)", color: "rgba(44,44,44,0.5)" }}>
+                                        <td className="bo-table__received-cell">
                                             {format(new Date(a.createdAt), "dd MMM yyyy HH:mm")}
                                         </td>
                                         <td>
@@ -128,7 +124,7 @@ export default function AppointmentTable({
                                             onSaveNotes={() => onSaveNotes(a.id)}
                                         />
                                     )}
-                                </>
+                                </Fragment>
                             ))
                         )}
                     </tbody>

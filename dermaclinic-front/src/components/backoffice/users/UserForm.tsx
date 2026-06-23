@@ -1,4 +1,4 @@
-﻿import { type ChangeEvent } from "react";
+import { type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import type { CreateUserPayload } from "../../../types";
 
@@ -23,7 +23,7 @@ export default function UserForm({
 
     return (
         <div className="bo-form-panel">
-            <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "var(--text-base)", color: "var(--color-primary)", margin: 0 }}>
+            <h3 className="bo-form-panel__title">
                 {editingId !== null ? t("users.editUser") : t("users.newUser")}
             </h3>
             {formError && <p className="modal-box__error" role="alert">{formError}</p>}
@@ -67,11 +67,11 @@ export default function UserForm({
                         <option value="Admin">{t("users.roleAdmin")}</option>
                     </select>
                 </div>
-                <div className="form-group" style={{ justifyContent: "flex-end", flexDirection: "row", alignItems: "flex-end", gap: "var(--space-xs)" }}>
-                    <button className="btn btn--primary" onClick={onSave} disabled={saving} style={{ fontSize: "var(--text-xs)" }}>
+                <div className="form-group uf-actions">
+                    <button className="btn btn--primary bo-form-panel__btn" onClick={onSave} disabled={saving}>
                         {editingId !== null ? t("users.saveChanges") : t("users.create")}
                     </button>
-                    <button className="btn btn--outline" onClick={onCancel} style={{ fontSize: "var(--text-xs)" }}>
+                    <button className="btn btn--outline bo-form-panel__btn" onClick={onCancel}>
                         {t("users.cancel")}
                     </button>
                 </div>

@@ -1,6 +1,15 @@
-﻿import { useTranslation } from "react-i18next";
+import { Fragment } from "react";
+import { useTranslation } from "react-i18next";
 import ItemSubPanel from "./ItemSubPanel";
 import type { HomepageSection, HomepageItem, ItemPayload } from "../../../types";
+
+const EMPTY_ITEM: ItemPayload = {
+    itemType: "Card", displayOrder: 10, isPublished: true,
+    label: { es: "", en: "", pt: "" }, title: { es: "", en: "", pt: "" },
+    body: { es: "", en: "", pt: "" }, imageUrl: null,
+    imageAlt: { es: "", en: "", pt: "" }, ctaLabel: { es: "", en: "", pt: "" },
+    ctaUrl: null, cssVariant: null,
+};
 
 interface SectionTableProps {
     sections: HomepageSection[];
@@ -37,14 +46,6 @@ export default function SectionTable({
 }: SectionTableProps) {
     const { t } = useTranslation();
 
-    const EMPTY_ITEM: ItemPayload = {
-        itemType: "Card", displayOrder: 10, isPublished: true,
-        label: { es: "", en: "", pt: "" }, title: { es: "", en: "", pt: "" },
-        body: { es: "", en: "", pt: "" }, imageUrl: null,
-        imageAlt: { es: "", en: "", pt: "" }, ctaLabel: { es: "", en: "", pt: "" },
-        ctaUrl: null, cssVariant: null,
-    };
-
     return (
         <div className="bo-table-wrap">
             <table className="bo-table">
@@ -70,8 +71,8 @@ export default function SectionTable({
                         sections.map((section) => {
                             const titleText = section.title?.es || section.title?.en || "";
                             return (
-                                <>
-                                    <tr key={section.id}>
+                                <Fragment key={section.id}>
+                                    <tr>
                                         <td>{section.displayOrder}</td>
                                         <td><strong>{section.adminLabel}</strong></td>
                                         <td>{section.sectionType}</td>
@@ -133,7 +134,7 @@ export default function SectionTable({
                                             onDeleteItem={(itemId) => onDeleteItem(section, itemId)}
                                         />
                                     )}
-                                </>
+                                </Fragment>
                             );
                         })
                     )}

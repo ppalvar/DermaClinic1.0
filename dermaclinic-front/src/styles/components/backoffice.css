@@ -228,3 +228,159 @@
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--color-mist);
 }
+/* ===========================================================
+   Additional utility classes (extracted from inline styles)
+   =========================================================== */
+
+/* AppointmentDetailRow */
+.bo-detail-notes {
+  margin-top: var(--space-xs);
+}
+.bo-detail-notes__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+.bo-detail-save-btn {
+  font-size: var(--text-xs);
+  padding: 0.4rem 1rem;
+}
+
+/* AppointmentFilterBar */
+.bo-filter-bar {
+  margin-bottom: var(--space-xs);
+}
+.bo-filter-bar__header {
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.bo-filter-bar__controls {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+}
+.bo-filter-bar__label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: rgba(44, 44, 44, 0.5);
+}
+
+/* AppointmentTable - id cell, time cell, received cell */
+.bo-table__id-cell {
+  color: rgba(44, 44, 44, 0.35);
+  font-size: var(--text-xs);
+}
+.bo-table__time-cell {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+}
+.bo-table__received-cell {
+  font-size: var(--text-xs);
+  color: rgba(44, 44, 44, 0.5);
+}
+
+/* RecentRequestsTable */
+.bo-view-all-btn {
+  font-size: var(--text-xs);
+}
+
+/* SectionForm */
+.bo-form-panel__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--color-primary);
+  margin: 0;
+}
+.bo-form-panel__published-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.bo-form-panel__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+}
+.bo-form-panel__btn {
+  font-size: var(--text-xs);
+}
+
+/* UserForm */
+.uf-actions {
+  justify-content: flex-end;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+/* ItemSubPanel */
+.bo-item-panel__add-row {
+  justify-content: flex-end;
+}
+.bo-item-panel__add-btn {
+  font-size: var(--text-xs);
+}
+.bo-item-panel__table {
+  margin-top: var(--space-xs);
+}
+
+/* HomepagePage add-section button */
+.bo-add-section-btn {
+  font-size: var(--text-xs);
+  padding: 0.45rem 1.1rem;
+}
+
+/* BackofficeSidebar - mobile overlay */
+.bo-sidebar__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 499;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* BackofficeSidebar - logout button */
+.bo-sidebar__logout-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+/* Login page - lang switcher position */
+.bo-login-lang {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+}
+
+/* Patients page - header actions */
+.patients-header-actions {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.patients-add-btn {
+  font-size: var(--text-xs);
+  padding: 0.45rem 1rem;
+  white-space: nowrap;
+}
+/* Sidebar brand icon */
+.bo-sidebar__brand-icon {
+  font-size: var(--text-lg);
+  color: var(--color-primary);
+}
+/* PatientsTable specific */
+.patients-code-cell {
+  font-family: monospace;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-secondary);
+  letter-spacing: 0.04em;
+}
+.patients-view-btn {
+  font-size: var(--text-xs);
+  padding: 0.3rem 0.8rem;
+}

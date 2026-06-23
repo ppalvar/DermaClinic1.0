@@ -1,0 +1,214 @@
+/* ===========================================================
+   Visit Detail Panel styles
+   =========================================================== */
+
+.vd-container {
+  background: var(--color-surface, #f8f8f8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Header */
+.vd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+
+.vd-title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.vd-meta {
+  margin: 0.2rem 0 0;
+  font-size: var(--text-xs);
+  color: rgba(44, 44, 44, 0.5);
+}
+
+/* Section */
+.vd-section {
+  margin-bottom: 1rem;
+}
+
+.vd-section-title {
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+}
+
+/* Field row */
+.vd-field {
+  margin-bottom: 0.4rem;
+}
+
+.vd-field-label {
+  font-weight: 600;
+  font-size: var(--text-xs);
+  opacity: 0.6;
+}
+
+.vd-field-value {
+  font-size: var(--text-sm);
+}
+
+/* Finding card */
+.vd-finding {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.4rem;
+  font-size: var(--text-sm);
+}
+
+.vd-finding-warning {
+  color: var(--color-warning, #c47a00);
+  margin-left: 6px;
+}
+
+.vd-finding-notes {
+  margin: 0.3rem 0 0;
+  opacity: 0.7;
+}
+
+/* Diagnosis row */
+.vd-diagnosis {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.vd-diagnosis-name {
+  font-size: var(--text-sm);
+}
+
+.vd-diagnosis-icd {
+  font-size: var(--text-xs);
+  opacity: 0.5;
+}
+
+.vd-diagnosis-note {
+  font-size: var(--text-xs);
+  opacity: 0.7;
+}
+
+/* Treatment card */
+.vd-treatment {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.vd-treatment-name {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.vd-treatment-dose {
+  margin: 0.2rem 0 0;
+  font-size: var(--text-xs);
+  opacity: 0.7;
+}
+
+.vd-treatment-instructions {
+  margin: 0.3rem 0 0;
+  font-size: var(--text-xs);
+  opacity: 0.6;
+}
+
+/* Study row */
+.vd-study {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: var(--text-sm);
+}
+
+.vd-study-badge {
+  margin-right: 0.4rem;
+}
+
+.vd-study-abnormal {
+  margin-left: 0.4rem;
+}
+
+.vd-study-result {
+  margin: 0.3rem 0 0;
+  opacity: 0.7;
+}
+
+.vd-study-image-label {
+  margin: 0.4rem 0 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+/* Plan */
+.vd-plan-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: var(--text-sm);
+}
+
+/* Expandable image (visit detail variant - supports zoom/pan) */
+.vd-img-thumb {
+  cursor: zoom-in;
+  margin-top: 0.5rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  display: inline-block;
+  max-width: 100%;
+}
+
+.vd-img-thumb img {
+  max-width: 100%;
+  max-height: 160px;
+  display: block;
+  object-fit: contain;
+}
+
+.vd-img-fullscreen {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.vd-img-close-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Findings heading */
+.vd-findings-heading {
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+.vd-findings-list {
+  margin-top: 0.5rem;
+}

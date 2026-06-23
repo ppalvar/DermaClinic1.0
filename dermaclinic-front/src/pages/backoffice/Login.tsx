@@ -1,4 +1,4 @@
-﻿import { useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
@@ -31,9 +31,8 @@ export default function Login() {
     };
 
     return (
-
         <div className="bo-login-shell">
-            <div style={{ position: "fixed", top: 10, right: 10 }}>
+            <div className="bo-login-lang">
                 <LanguageSwitcher variant="light" />
             </div>
             <div className="bo-login-card">

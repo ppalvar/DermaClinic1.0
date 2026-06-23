@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import StatusBadge from "../../shared/StatusBadge";
 import { format } from "date-fns";
@@ -17,8 +17,7 @@ export default function RecentRequestsTable({ appointments }: RecentRequestsTabl
                 <h2 className="bo-card__title">{t("dashboard.recentRequests")}</h2>
                 <Link
                     to="/backoffice/appointments"
-                    className="btn btn--outline"
-                    style={{ fontSize: "var(--text-xs)" }}
+                    className="btn btn--outline bo-view-all-btn"
                 >
                     {t("dashboard.viewAll")}
                 </Link>

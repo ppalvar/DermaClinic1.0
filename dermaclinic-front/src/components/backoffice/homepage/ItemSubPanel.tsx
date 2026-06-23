@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import MultiLangInput from "../../shared/MultiLangInput";
 import type { HomepageSection, HomepageItem, ItemPayload, ItemType } from "../../../types";
 
@@ -71,10 +71,9 @@ export default function ItemSubPanel({
                             onChange={(e) => onItemFieldChange("imageUrl", e.target.value)}
                         />
                     </div>
-                    <div className="form-group" style={{ justifyContent: "flex-end" }}>
+                    <div className="form-group bo-item-panel__add-row">
                         <button
-                            className="btn btn--primary"
-                            style={{ fontSize: "var(--text-xs)" }}
+                            className="btn btn--primary bo-item-panel__add-btn"
                             onClick={onAddItem}
                         >
                             {t("homepage.addItem")}
@@ -82,7 +81,7 @@ export default function ItemSubPanel({
                     </div>
                 </div>
 
-                <table className="bo-table" style={{ marginTop: "var(--space-sm)" }}>
+                <table className="bo-table bo-item-panel__table">
                     <thead>
                         <tr>
                             <th>{t("homepage.itemColOrder")}</th>

@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import type { Appointment } from "../../../types";
 
 interface AppointmentDetailRowProps {
@@ -30,7 +30,7 @@ export default function AppointmentDetailRow({
                         <div className="bo-detail-item">
                             <span className="bo-detail-item__label">{t("appointments.detailReason")}</span>
                             <span className="bo-detail-item__value bo-detail-item__overflow">{a.reasonForVisit}</span>
-                        </div> 
+                        </div>
                     )}
                     {a.referralSource && (
                         <div className="bo-detail-item">
@@ -46,7 +46,7 @@ export default function AppointmentDetailRow({
                     )}
                 </div>
 
-                <div style={{ marginTop: "var(--space-sm)" }}>
+                <div className="bo-detail-notes">
                     <div className="form-group">
                         <label className="form-label">{t("appointments.internalNotes")}</label>
                         <textarea
@@ -57,10 +57,9 @@ export default function AppointmentDetailRow({
                             onChange={(e) => onNotesChange(e.target.value)}
                         />
                     </div>
-                    <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "0.5rem" }}>
+                    <div className="bo-detail-notes__actions">
                         <button
-                            className="btn btn--primary"
-                            style={{ fontSize: "var(--text-xs)", padding: "0.4rem 1rem" }}
+                            className="btn btn--primary bo-detail-save-btn"
                             onClick={onSaveNotes}
                         >
                             {t("appointments.saveNotes")}

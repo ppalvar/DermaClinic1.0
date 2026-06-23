@@ -1,4 +1,4 @@
-﻿import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import MultiLangInput from "../../shared/MultiLangInput";
 import type { SectionPayload, SectionType, MultiLang } from "../../../types";
 
@@ -23,7 +23,7 @@ export default function SectionForm({
 
     return (
         <div className="bo-form-panel">
-            <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "var(--text-base)", color: "var(--color-primary)", margin: 0 }}>
+            <h3 className="bo-form-panel__title">
                 {editingId !== null ? t("homepage.editSection") : t("homepage.newSection")}
             </h3>
             {formError && <p className="modal-box__error" role="alert">{formError}</p>}
@@ -109,7 +109,7 @@ export default function SectionForm({
                     />
                 </div>
             </div>
-            <label style={{ fontFamily: "var(--font-ui)", fontSize: "var(--text-xs)", display: "flex", gap: "0.5rem", alignItems: "center" }}>
+            <label className="bo-form-panel__published-label">
                 <input
                     type="checkbox"
                     checked={form.isPublished}
@@ -117,11 +117,11 @@ export default function SectionForm({
                 />
                 {t("homepage.fieldPublished")}
             </label>
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: "var(--space-xs)" }}>
-                <button className="btn btn--primary" onClick={onSave} disabled={saving} style={{ fontSize: "var(--text-xs)" }}>
+            <div className="bo-form-panel__actions">
+                <button className="btn btn--primary bo-form-panel__btn" onClick={onSave} disabled={saving}>
                     {editingId !== null ? t("homepage.saveChanges") : t("homepage.create")}
                 </button>
-                <button className="btn btn--outline" onClick={onCancel} style={{ fontSize: "var(--text-xs)" }}>
+                <button className="btn btn--outline bo-form-panel__btn" onClick={onCancel}>
                     {t("homepage.cancel")}
                 </button>
             </div>
