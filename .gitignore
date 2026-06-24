@@ -486,3 +486,4 @@ $RECYCLE.BIN/
 repomix-output.xml
 *.ps1
 dermaclinic-back/src/DermaClinic.Web/uploads/*
+*.pdf

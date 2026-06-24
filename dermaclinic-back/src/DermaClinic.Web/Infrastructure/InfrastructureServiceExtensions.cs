@@ -1,6 +1,9 @@
-using Ardalis.GuardClauses;
+﻿using Ardalis.GuardClauses;
 using DermaClinic.Web.Infrastructure.Data;
+using DermaClinic.Web.Domain.Pdf;
+using DermaClinic.Web.Infrastructure.Pdf;
 using Microsoft.EntityFrameworkCore;
+using QuestPDF.Infrastructure;
 
 namespace DermaClinic.Web.Infrastructure;
 
@@ -11,6 +14,12 @@ public static class InfrastructureServiceExtensions
     ConfigurationManager config,
     ILogger logger)
   {
+    QuestPDF.Settings.License = LicenseType.Community;
+
+    services.AddSingleton<IPdfStyleProvider, JsonPdfStyleProvider>();
+    services.AddSingleton<IPdfExportService, QuestPdfExportService>();
+    services.AddTransient<IPdfDocumentBuilder, QuestPdfDocumentBuilder>();
+
     // File storage (swap LocalFileService with a cloud implementation in production)
     services.AddScoped<DermaClinic.Web.Infrastructure.Services.IFileService,
                        DermaClinic.Web.Infrastructure.Services.LocalFileService>();
