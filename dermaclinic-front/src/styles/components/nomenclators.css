@@ -1,0 +1,45 @@
+/* ===========================================================
+   Nomenclators page styles
+   =========================================================== */
+
+.nom-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-mist);
+  align-items: center;
+}
+
+.nom-tab-btn {
+  font-size: var(--text-xs);
+  padding: 0.35rem 0.9rem;
+}
+
+.nom-search {
+  margin-left: auto;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  width: 220px;
+  font-family: var(--font-ui);
+}
+
+.nom-search:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(42, 123, 111, 0.12);
+}
+
+.nom-id-cell {
+  opacity: 0.4;
+  font-size: var(--text-xs);
+}
+
+.nom-code-cell {
+  font-size: var(--text-xs);
+}
+
+.nom-category-cell {
+  font-size: var(--text-xs);
+}

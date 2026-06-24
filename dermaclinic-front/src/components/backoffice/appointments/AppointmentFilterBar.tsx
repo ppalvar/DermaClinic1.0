@@ -1,4 +1,4 @@
-﻿import { type ChangeEvent } from "react";
+import { type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import type { AppointmentStatus } from "../../../types";
 
@@ -13,11 +13,11 @@ export default function AppointmentFilterBar({ value, onChange }: AppointmentFil
     const { t } = useTranslation();
 
     return (
-        <div className="bo-card" style={{ marginBottom: "var(--space-sm)" }}>
-            <div className="bo-card__header" style={{ flexWrap: "wrap", gap: "var(--space-xs)" }}>
+        <div className="bo-card bo-filter-bar">
+            <div className="bo-card__header bo-filter-bar__header">
                 <h2 className="bo-card__title">{t("appointments.cardTitle")}</h2>
-                <div style={{ display: "flex", gap: "var(--space-xs)", alignItems: "center" }}>
-                    <label style={{ fontFamily: "var(--font-ui)", fontSize: "var(--text-xs)", color: "rgba(44,44,44,0.5)" }}>
+                <div className="bo-filter-bar__controls">
+                    <label className="bo-filter-bar__label">
                         {t("appointments.filterLabel")}
                     </label>
                     <select

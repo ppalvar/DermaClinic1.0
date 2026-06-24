@@ -46,34 +46,29 @@ export default function PatientsTable({ patients, onViewMore }: PatientsTablePro
                             </td>
                         </tr>
                     ) : (
-                        patients.map(p => (
+                        patients.map((p) => (
                             <tr key={p.id}>
-                                <td style={{ fontFamily: "monospace", fontSize: "var(--text-xs)", fontWeight: 700, color: "var(--color-secondary)", letterSpacing: "0.04em" }}>
-                                    {p.patientCode}
-                                </td>
+                                <td className="patients-code-cell">{p.patientCode}</td>
                                 <td><strong>{p.fullName}</strong></td>
-                                <td style={{ fontSize: "var(--text-xs)" }}>
+                                <td className="bo-table__time-cell">
                                     <span className="bo-badge bo-badge--neutral">{p.documentType}</span>
                                     &nbsp;{p.documentNumber}
                                 </td>
                                 <td>{p.ageYears} {t("patients.years")}</td>
                                 <td>{t(`patients.sex_${p.biologicalSex}`)}</td>
-                                <td style={{ fontSize: "var(--text-xs)" }}>
-                                    {photoTypeLabel(p.skinPhototype)}
-                                </td>
+                                <td className="bo-table__time-cell">{photoTypeLabel(p.skinPhototype)}</td>
                                 <td>
                                     {p.hasMedicalRecord
                                         ? <span className="bo-badge bo-badge--confirmed">{t("patients.hasRecord")}</span>
                                         : <span className="bo-badge bo-badge--pending">{t("patients.noRecord")}</span>
                                     }
                                 </td>
-                                <td style={{ fontSize: "var(--text-xs)", color: "rgba(44,44,44,0.5)" }}>
+                                <td className="bo-table__received-cell">
                                     {format(new Date(p.createdAt), "dd MMM yyyy")}
                                 </td>
                                 <td>
                                     <button
-                                        className="btn btn--outline"
-                                        style={{ fontSize: "var(--text-xs)", padding: "0.3rem 0.8rem" }}
+                                        className="btn btn--outline patients-view-btn"
                                         onClick={() => onViewMore(p)}
                                     >
                                         <i className="bi bi-folder2-open"></i> {t("patients.viewMore")}

@@ -28,7 +28,7 @@ export default function Patients() {
 
     useEffect(() => { loadPatients(); }, []);
 
-    const filtered = patients.filter(p =>
+    const filtered = patients.filter((p) =>
         p.fullName.toLowerCase().includes(search.toLowerCase()) ||
         p.documentNumber.includes(search)
     );
@@ -39,17 +39,16 @@ export default function Patients() {
         <div className="bo-card">
             <div className="bo-card__header">
                 <h2 className="bo-card__title">{t("patients.cardTitle")}</h2>
-                <div style={{ display: "flex", gap: "0.6rem", alignItems: "center" }}>
+                <div className="patients-header-actions">
                     <input
                         type="search"
                         placeholder={t("patients.searchPlaceholder")}
                         value={search}
-                        onChange={e => setSearch(e.target.value)}
+                        onChange={(e) => setSearch(e.target.value)}
                         className="patients-search-input"
                     />
                     <button
-                        className="btn btn--primary"
-                        style={{ fontSize: "var(--text-xs)", padding: "0.45rem 1rem", whiteSpace: "nowrap" }}
+                        className="btn btn--primary patients-add-btn"
                         onClick={() => setShowNew(true)}
                     >
                         + {t("patients.newPatient")}
@@ -81,7 +80,7 @@ export default function Patients() {
 
             <PatientsTable
                 patients={filtered}
-                onViewMore={p => navigate(`/backoffice/patients/${p.id}`)}
+                onViewMore={(p) => navigate(`/backoffice/patients/${p.id}`)}
             />
         </div>
     );

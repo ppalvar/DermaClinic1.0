@@ -9,6 +9,10 @@
 @import './components/navbar.css';
 @import './components/footer.css';
 @import './components/lang-switcher.css';
+@import './components/patient-forms.css';
+@import './components/patient-history.css';
+@import './components/visit-detail.css';
+@import './components/nomenclators.css';
 
 /* Multi-language input tabs */
 .ml-input {
