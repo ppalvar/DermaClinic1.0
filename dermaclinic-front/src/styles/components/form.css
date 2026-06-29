@@ -1,4 +1,4 @@
-.form-group {
+﻿.form-group {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
@@ -22,6 +22,10 @@
     font-weight: 500;
     color: var(--color-text);
     letter-spacing: 0.02em;
+}
+
+.form-input {
+    height: 3rem !important;
 }
 
 .form-input,
@@ -67,4 +71,38 @@
     font-family: var(--font-ui);
     font-size: var(--text-xs);
     color: #c0392b;
+}
+
+.phone-input-container {
+    width: 100%;
+}
+
+.phone-input-container .phone-input-field {
+    width: 100% !important;
+    height: 3rem !important;
+    font-family: var(--font-ui) !important;
+    font-size: var(--text-base) !important;
+    color: var(--color-text) !important;
+    background-color: var(--color-white) !important;
+    border: 1.5px solid var(--color-mist) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 0.6rem 0.84rem 0.6rem 48px !important;
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+    appearance: none;
+}
+
+.phone-input-container .phone-input-field:focus {
+    outline: none !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px rgba(42, 123, 111, 0.14) !important;
+}
+
+@media (max-width: 480px) {
+    .form-input,
+    .form-select,
+    .form-textarea {
+        font-size: var(--text-sm);
+    }
 }

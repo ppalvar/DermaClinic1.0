@@ -89,7 +89,15 @@
                 "contact":  "Contato",
                 "services":  "Serviços",
                 "bookAppointment":  "Agendar Consulta",
-                "about":  "Sobre Nós"
+                "about":  "Sobre Nós",
+                "myClinicalHistory":  "Meu Historico Clinico",
+                "pdfPanelLabel":  "Insira o seu codigo de paciente para baixar o seu historico clinico em PDF",
+                "pdfCodePlaceholder":  "Ex: PAC-AB1234",
+                "pdfError":  "Nao foi possivel gerar o PDF. Verifique o codigo e tente novamente.",
+                "pdfDownload":  "Baixar PDF",
+                "pdfDownloading":  "Baixando...",
+                "pdfCodeRequired":  "Por favor insira o seu codigo de paciente.",
+                "pdfCancel":  "Cancelar"
             },
     "modal":  {
                   "successMessage":  "Sua solicitação foi enviada. Entraremos em contato em breve.",
@@ -408,6 +416,8 @@
                      "pageTitle":  "Pacientes",
                      "findings":  "Achados cutâneos",
                      "colDocument":  "Documento",
-                     "secondaryLesion_None":  "Nenhuma"
+                     "secondaryLesion_None":  "Nenhuma",
+                     "downloadPdf":  "Baixar PDF",
+                     "pdfDownloading":  "Baixando..."
                  }
 }

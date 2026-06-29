@@ -1,4 +1,4 @@
-.modal-backdrop {
+﻿.modal-backdrop {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);
@@ -10,14 +10,16 @@
     animation: fadeIn 0.2s ease;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
+@media (max-width: 480px) {
+    .modal-backdrop {
+        padding: var(--space-xs);
+        align-items: flex-end;
     }
+}
 
-    to {
-        opacity: 1;
-    }
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 .modal-box {
@@ -32,16 +34,19 @@
     overflow-y: auto;
 }
 
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
+@media (max-width: 480px) {
+    .modal-box {
+        padding: var(--space-sm);
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        max-height: 88vh;
+        max-width: 100%;
     }
+}
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .modal-box__header {
@@ -64,6 +69,8 @@
     color: rgba(44, 44, 44, 0.4);
     cursor: pointer;
     transition: color var(--transition-fast);
+    flex-shrink: 0;
+    padding: 0.25rem;
 }
 
 .modal-box__close:hover {
@@ -97,4 +104,16 @@
     justify-content: flex-end;
     gap: var(--space-xs);
     margin-top: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+@media (max-width: 400px) {
+    .modal-box__footer {
+        flex-direction: column-reverse;
+    }
+
+    .modal-box__footer .btn {
+        width: 100%;
+        justify-content: center;
+    }
 }

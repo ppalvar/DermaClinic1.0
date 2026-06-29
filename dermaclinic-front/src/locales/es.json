@@ -89,7 +89,15 @@
                 "contact":  "Contacto",
                 "services":  "Servicios",
                 "bookAppointment":  "Reservar Turno",
-                "about":  "Sobre Nosotros"
+                "about":  "Sobre Nosotros",
+                "myClinicalHistory":  "Mi Historia Clinica",
+                "pdfPanelLabel":  "Ingresa tu codigo de paciente para descargar tu historia clinica en PDF",
+                "pdfCodePlaceholder":  "Ej: PAC-AB1234",
+                "pdfError":  "No se pudo generar el PDF. Verifica el codigo e intenta nuevamente.",
+                "pdfDownload":  "Descargar PDF",
+                "pdfDownloading":  "Descargando...",
+                "pdfCodeRequired":  "Por favor ingresa tu codigo de paciente.",
+                "pdfCancel":  "Cancelar"
             },
     "modal":  {
                   "successMessage":  "Tu solicitud fue enviada. Pronto nos pondremos en contacto contigo.",
@@ -408,6 +416,8 @@
                      "pageTitle":  "Pacientes",
                      "findings":  "Hallazgos en piel",
                      "colDocument":  "Documento",
-                     "secondaryLesion_None":  "Ninguna"
+                     "secondaryLesion_None":  "Ninguna",
+                     "downloadPdf":  "Descargar PDF",
+                     "pdfDownloading":  "Descargando..."
                  }
 }

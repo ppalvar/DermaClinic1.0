@@ -6,9 +6,13 @@ const api: AxiosInstance = axios.create({ baseURL: BASE_URL });
 
 // Attach JWT on every request
 api.interceptors.request.use((config) => {
-    const token = localStorage.getItem('gfa_token');
+    const token = localStorage.getItem('gfa_token'); 
+    const lang = localStorage.getItem('gfa_lang'); 
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;
+    }
+    if (lang) {
+        config.headers.Language = lang;
     }
     return config;
 });

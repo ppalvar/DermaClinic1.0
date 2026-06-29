@@ -1,8 +1,8 @@
-﻿using DermaClinic.Web.Domain.ClinicalHistoryAggregate;
+using DermaClinic.Web.Domain.ClinicalHistoryAggregate;
 using DermaClinic.Web.Domain.Pdf;
 using DermaClinic.Web.Domain.UserAggregate;
 using DermaClinic.Web.Infrastructure.Data;
-using DermaClinic.Web.Infrastructure.Pdf;
+using DermaClinic.Web.Infrastructure.Pdf.Composers;
 using FastEndpoints;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,7 +14,11 @@ public sealed class ExportClinicalHistoryPdfRequest
     public string Lang { get; init; } = "es";
 }
 
-/// <summary>GET /clinical/patients/{patientId}/history/pdf - exports a patient's clinical history as a PDF (public, no auth required).</summary>
+/// <summary>
+/// GET /clinical/patients/{patientCode}/history/pdf
+/// Exports a patient clinical history as PDF. No authentication required
+/// (patients can download their own record using their unique code).
+/// </summary>
 public sealed class ExportClinicalHistoryPdfEndpoint(
     AppDbContext db,
     IPdfDocumentBuilder builder,
@@ -29,7 +33,7 @@ public sealed class ExportClinicalHistoryPdfEndpoint(
         Summary(s =>
         {
             s.Summary = "Export patient clinical history as PDF";
-            s.Description = "Returns a PDF file with the full clinical history of the patient in the requested language (es, en, pt). No authentication required.";
+            s.Description = "Returns a PDF with the full clinical history in the requested language (es, en, pt). No authentication required.";
         });
     }
 
@@ -48,7 +52,7 @@ public sealed class ExportClinicalHistoryPdfEndpoint(
         }
 
         var visits = await LoadVisitsAsync(patient.MedicalRecord?.Id, ct);
-        var lang = NormaliseLang(req.Lang);
+        var lang   = NormaliseLang(req.Lang);
 
         var composer = new ClinicalHistoryPdfComposer(builder, lang);
         composer.Compose(PatientDetailDto.From(patient), visits);
@@ -94,6 +98,6 @@ public sealed class ExportClinicalHistoryPdfEndpoint(
         {
             "en" => "en",
             "pt" => "pt",
-            _ => "es"
+            _    => "es"
         };
 }

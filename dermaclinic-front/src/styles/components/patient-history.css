@@ -1,15 +1,11 @@
-/* ===========================================================
-   Patient History page styles
-   =========================================================== */
+﻿/* Patient History page styles */
 
-/* Back button row */
 .ph-back-btn {
   font-size: var(--text-xs);
   padding: 0.3rem 0.8rem;
   margin-bottom: 0.8rem;
 }
 
-/* Patient header card */
 .ph-header-card {
   margin-bottom: 1rem;
 }
@@ -89,7 +85,7 @@
 
 .ph-mr-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 0.6rem;
   margin-bottom: 0.75rem;
 }
@@ -111,6 +107,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 1rem;
 }
 
 .ph-confirm-box {
@@ -118,7 +115,7 @@
   border-radius: 12px;
   padding: 2rem;
   max-width: 420px;
-  width: 90%;
+  width: 100%;
   text-align: center;
 }
 
@@ -135,6 +132,7 @@
   display: flex;
   gap: 0.8rem;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 /* Visits section */
@@ -149,6 +147,7 @@
 .ph-visits-actions {
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .ph-visit-add-btn {
@@ -209,4 +208,42 @@
 
 .ph-visit-detail {
   padding: 0 1rem 1rem;
+}
+
+@media (max-width: 600px) {
+  .ph-header-inner {
+    flex-direction: column;
+  }
+
+  .ph-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .ph-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .ph-confirm-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ph-confirm-box {
+    padding: 1.25rem;
+  }
+
+  .ph-visit-complaint {
+    display: none;
+  }
+
+  .ph-visit-detail {
+    padding: 0 0.75rem 0.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .ph-mr-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }

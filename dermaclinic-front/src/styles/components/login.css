@@ -1,4 +1,4 @@
-.bo-login-shell {
+﻿.bo-login-shell {
   min-height: 100vh;
   background: linear-gradient(150deg, #1a2e2b 0%, #0d1f1c 55%, #081512 100%);
   display: flex; align-items: center; justify-content: center;
@@ -31,3 +31,21 @@
 .bo-login-submit { width: 100%; justify-content: center; margin-top: 0.25rem; }
 .bo-login-back   { display: block; text-align: center; margin-top: var(--space-sm); font-family: var(--font-ui); font-size: var(--text-xs); color: rgba(44,44,44,0.45); text-decoration: none; }
 .bo-login-back:hover { color: var(--color-secondary); }
+
+@media (max-width: 480px) {
+  .bo-login-shell {
+    padding: var(--space-sm);
+    align-items: flex-start;
+    padding-top: 3rem;
+  }
+
+  .bo-login-card {
+    padding: var(--space-md) var(--space-sm);
+    border-radius: var(--radius-md);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+
+  .bo-login-title {
+    font-size: var(--text-xl);
+  }
+}

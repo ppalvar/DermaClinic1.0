@@ -1,7 +1,5 @@
-/* ===========================================================
-   Patient Forms - shared styles for all patient-related forms
-   (EditPatientForm, NewPatientForm, StartClinicHistoryForm, NewVisitForm)
-   =========================================================== */
+﻿/* Patient Forms - shared styles for all patient-related forms
+   (EditPatientForm, NewPatientForm, StartClinicHistoryForm, NewVisitForm) */
 
 /* Base container */
 .pf-container {
@@ -108,6 +106,7 @@
   gap: 0.8rem;
   justify-content: flex-end;
   margin-top: 0.5rem;
+  flex-wrap: wrap;
 }
 
 /* Section divider */
@@ -122,6 +121,8 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 /* Card for repeatable items (finding, diagnosis, treatment, study) */
@@ -153,7 +154,7 @@
   font-size: var(--text-lg);
 }
 
-/* Expandable image (shared between NewVisitForm and VisitDetailPanel) */
+/* Expandable image */
 .pf-img-thumb {
   cursor: zoom-in;
   margin-top: 0.4rem;
@@ -225,4 +226,37 @@
   align-items: center;
   margin: 0.5rem 0 0.2rem;
   cursor: pointer;
+}
+
+@media (max-width: 540px) {
+  .pf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-grid--full {
+    grid-column: 1;
+  }
+
+  .pf-visit-container {
+    padding: 1rem;
+  }
+
+  .pf-start-history {
+    padding: 0.8rem 1rem;
+  }
+
+  .pf-actions {
+    flex-direction: column-reverse;
+  }
+
+  .pf-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .pf-card {
+    padding: 0.6rem;
+  }
 }

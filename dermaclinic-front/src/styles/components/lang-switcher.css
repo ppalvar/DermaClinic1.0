@@ -1,4 +1,4 @@
-/* Language switcher */
+﻿/* Language switcher */
 .lang-switcher {
     display: inline-flex;
     align-items: center;
@@ -51,4 +51,15 @@
     background: rgba(255, 255, 255, 0.15);
     color: var(--color-white);
     border-color: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 380px) {
+    .lang-switcher__btn {
+        padding: 4px 6px;
+        gap: 3px;
+    }
+
+    .lang-switcher__code {
+        display: none;
+    }
 }

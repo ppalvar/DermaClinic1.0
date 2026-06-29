@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 import { Outlet, useOutletContext } from "react-router-dom";
 import BackofficeSidebar from "../shared/BackofficeSidebar";
 import type { BackofficeOutletContext } from "../../types";
@@ -18,22 +18,23 @@ export default function BackofficeLayout() {
 
             <div className="bo-content">
                 <header className="bo-topbar">
-                    <div>
+                    <div className="bo-topbar__controls">
+                        <button
+                            className="bo-mobile-toggle"
+                            onClick={() => setSidebarOpen(true)}
+                            aria-label="Open navigation"
+                        >
+                            &#9776;
+                        </button>
+                        <div className="bo-topbar__lang">
+                            <LanguageSwitcher variant="dark" />
+                        </div>
+                    </div>
+                    <div className="bo-topbar__heading">
                         <h1 className="bo-topbar__title">{pageTitle}</h1>
                         {pageSubtitle && (
                             <p className="bo-topbar__subtitle">{pageSubtitle}</p>
                         )}
-                    </div>
-                    <button
-                        className="bo-mobile-toggle"
-                        onClick={() => setSidebarOpen(true)}
-                        aria-label="Open navigation"
-                    >
-                        &#9776;
-                    </button>
-
-                    <div>
-                        <LanguageSwitcher variant="dark" />
                     </div>
                 </header>
 
@@ -45,12 +46,6 @@ export default function BackofficeLayout() {
     );
 }
 
-/**
- * Hook for child pages to set the topbar title and subtitle.
- * Uses refs to keep the effect stable and prevent render loops:
- * the setters are stable (from useState), but we guard with a ref
- * so that calling the hook with the same strings is a no-op.
- */
 export function usePageTitle(title: string, subtitle = ""): void {
     const ctx = useOutletContext<BackofficeOutletContext>();
     const prevTitle = useRef<string>("");
@@ -66,7 +61,5 @@ export function usePageTitle(title: string, subtitle = ""): void {
             prevSubtitle.current = subtitle;
             ctx.setPageSubtitle(subtitle);
         }
-    // ctx is stable (same object ref across renders from the same Outlet),
-    // title/subtitle are primitive strings - safe deps
     }, [ctx, title, subtitle]);
 }

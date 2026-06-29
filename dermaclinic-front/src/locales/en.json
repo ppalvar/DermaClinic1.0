@@ -89,7 +89,15 @@
                 "contact":  "Contact",
                 "services":  "Services",
                 "bookAppointment":  "Book Appointment",
-                "about":  "About"
+                "about":  "About",
+                "myClinicalHistory":  "My Clinical History",
+                "pdfPanelLabel":  "Enter your patient code to download your clinical history as a PDF",
+                "pdfCodePlaceholder":  "e.g. PAC-AB1234",
+                "pdfError":  "Could not generate the PDF. Please check your patient code and try again.",
+                "pdfDownload":  "Download PDF",
+                "pdfDownloading":  "Downloading...",
+                "pdfCodeRequired":  "Please enter your patient code.",
+                "pdfCancel":  "Cancel"
             },
     "modal":  {
                   "successMessage":  "Your request has been submitted. We will contact you shortly.",
@@ -408,6 +416,8 @@
                      "pageTitle":  "Patients",
                      "findings":  "Lesion findings",
                      "colDocument":  "Document",
-                     "secondaryLesion_None":  "None"
+                     "secondaryLesion_None":  "None",
+                     "downloadPdf":  "Download PDF",
+                     "pdfDownloading":  "Downloading..."
                  }
 }

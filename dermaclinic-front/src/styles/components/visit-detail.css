@@ -1,6 +1,4 @@
-/* ===========================================================
-   Visit Detail Panel styles
-   =========================================================== */
+﻿/* Visit Detail Panel styles */
 
 .vd-container {
   background: var(--color-surface, #f8f8f8);
@@ -16,6 +14,8 @@
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .vd-title {
@@ -85,6 +85,7 @@
   align-items: center;
   padding: 0.4rem 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
 }
 
 .vd-diagnosis-name {
@@ -162,7 +163,7 @@
   font-size: var(--text-sm);
 }
 
-/* Expandable image (visit detail variant - supports zoom/pan) */
+/* Expandable image (visit detail variant) */
 .vd-img-thumb {
   cursor: zoom-in;
   margin-top: 0.5rem;
@@ -211,4 +212,19 @@
 
 .vd-findings-list {
   margin-top: 0.5rem;
+}
+
+@media (max-width: 540px) {
+  .vd-container {
+    padding: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .vd-header {
+    flex-direction: column;
+  }
+
+  .vd-img-thumb img {
+    max-height: 120px;
+  }
 }

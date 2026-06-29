@@ -1,20 +1,40 @@
-﻿using DermaClinic.Web.Domain.Pdf;
+using DermaClinic.Web.Domain.Pdf;
 using DermaClinic.Web.Features.ClinicalHistory;
 
-namespace DermaClinic.Web.Infrastructure.Pdf;
+namespace DermaClinic.Web.Infrastructure.Pdf.Composers;
 
+/// <summary>
+/// Composes a complete patient clinical history PDF document.
+/// Implements <see cref="IPdfComposer{TData}"/> for DDD-compatible composition.
+/// Registered as transient; receive a new <see cref="IPdfDocumentBuilder"/> per request.
+/// </summary>
 public sealed class ClinicalHistoryPdfComposer
+    : IPdfComposer<(PatientDetailDto Patient, IReadOnlyList<VisitDto> Visits)>
 {
     private readonly IPdfDocumentBuilder _builder;
     private readonly string              _lang;
+    private readonly EnumTranslations    _enums;
 
     public ClinicalHistoryPdfComposer(IPdfDocumentBuilder builder, string lang)
     {
         _builder = builder;
         _lang    = lang;
+        _enums   = EnumTranslations.For(lang);
     }
 
     private string L(string key) => ClinicalHistoryLabels.Get(_lang, key);
+
+    // ------------------------------------------------------------------
+    // IPdfComposer<T> implementation
+    // ------------------------------------------------------------------
+
+    public IPdfDocumentBuilder Compose(
+        (PatientDetailDto Patient, IReadOnlyList<VisitDto> Visits) data)
+        => Compose(data.Patient, data.Visits);
+
+    // ------------------------------------------------------------------
+    // Main entry point (kept for backward compatibility with the endpoint)
+    // ------------------------------------------------------------------
 
     public IPdfDocumentBuilder Compose(PatientDetailDto patient, IReadOnlyList<VisitDto> visits)
     {
@@ -33,6 +53,10 @@ public sealed class ClinicalHistoryPdfComposer
 
         return _builder;
     }
+
+    // ------------------------------------------------------------------
+    // Section builders
+    // ------------------------------------------------------------------
 
     private void BuildHeader(IBlockBuilder h)
     {
@@ -58,8 +82,8 @@ public sealed class ClinicalHistoryPdfComposer
             s.KeyValue(L("fullName"),       p.FullName);
             s.KeyValue(L("dateOfBirth"),    p.DateOfBirth.ToString("yyyy-MM-dd"));
             s.KeyValue(L("age"),            $"{p.AgeYears} {L("years")}");
-            s.KeyValue(L("biologicalSex"),  p.BiologicalSex);
-            s.KeyValue(L("documentType"),   p.DocumentType);
+            s.KeyValue(L("biologicalSex"),  _enums.BiologicalSex(p.BiologicalSex));
+            s.KeyValue(L("documentType"),   _enums.DocumentType(p.DocumentType));
             s.KeyValue(L("documentNumber"), p.DocumentNumber);
 
             if (!string.IsNullOrWhiteSpace(p.Phone))
@@ -69,7 +93,7 @@ public sealed class ClinicalHistoryPdfComposer
             if (!string.IsNullOrWhiteSpace(p.Occupation))
                 s.KeyValue(L("occupation"), p.Occupation);
             if (!string.IsNullOrWhiteSpace(p.SkinPhototype))
-                s.KeyValue(L("skinPhototype"), p.SkinPhototype);
+                s.KeyValue(L("skinPhototype"), _enums.SkinPhototype(p.SkinPhototype));
             if (!string.IsNullOrWhiteSpace(p.ReferredBy))
                 s.KeyValue(L("referredBy"), p.ReferredBy);
 
@@ -93,10 +117,10 @@ public sealed class ClinicalHistoryPdfComposer
             if (!string.IsNullOrWhiteSpace(mr.CurrentMedications))
                 s.KeyValue(L("currentMedications"), mr.CurrentMedications);
 
-            s.KeyValue(L("isAtopic"),          mr.IsAtopic          ? L("yes") : L("no"));
-            s.KeyValue(L("hasPhotodermatosis"), mr.HasPhotodermatosis ? L("yes") : L("no"));
-            s.KeyValue(L("smoker"),            mr.Smoker            ? L("yes") : L("no"));
-            s.KeyValue(L("consentSigned"),     mr.ConsentSigned     ? L("yes") : L("no"));
+            s.KeyValue(L("isAtopic"),          _enums.YesNo(mr.IsAtopic));
+            s.KeyValue(L("hasPhotodermatosis"), _enums.YesNo(mr.HasPhotodermatosis));
+            s.KeyValue(L("smoker"),            _enums.YesNo(mr.Smoker));
+            s.KeyValue(L("consentSigned"),     _enums.YesNo(mr.ConsentSigned));
 
             if (mr.ConsentDate.HasValue)
                 s.KeyValue(L("consentDate"), mr.ConsentDate.Value.ToString("yyyy-MM-dd"));
@@ -111,7 +135,8 @@ public sealed class ClinicalHistoryPdfComposer
     {
         _builder.Section(s =>
         {
-            var heading = $"{L("visitDate")}: {v.VisitDate:yyyy-MM-dd}  |  {v.VisitType}";
+            var visitTypeLabel = _enums.VisitType(v.VisitType);
+            var heading = $"{L("visitDate")}: {v.VisitDate:yyyy-MM-dd}  |  {visitTypeLabel}";
             s.Text(heading, PdfTextRole.H3);
 
             if (v.IsLocked)
@@ -166,18 +191,36 @@ public sealed class ClinicalHistoryPdfComposer
         });
     }
 
+    // ------------------------------------------------------------------
+    // Table row builders - now use EnumTranslations for enum columns
+    // ------------------------------------------------------------------
+
     private IEnumerable<IEnumerable<string>> BuildFindingsRows(List<ExaminationFindingDto> items)
     {
         yield return new[] { L("colBodyZone"), L("colPrimaryLesion"), L("colSecondaryLesion"), L("colDistribution"), L("colNotes") };
         foreach (var f in items)
-            yield return new[] { f.BodyZone, f.PrimaryLesion, f.SecondaryLesion, f.Distribution, f.Notes ?? "" };
+            yield return new[]
+            {
+                _enums.BodyZone(f.BodyZone),
+                _enums.PrimaryLesion(f.PrimaryLesion),
+                _enums.SecondaryLesion(f.SecondaryLesion),
+                _enums.Distribution(f.Distribution),
+                f.Notes ?? string.Empty
+            };
     }
 
     private IEnumerable<IEnumerable<string>> BuildDiagnosesRows(List<VisitDiagnosisDto> items)
     {
         yield return new[] { L("colDiagnosis"), L("colIcd"), L("colType"), L("colPrimary"), L("colNotes") };
         foreach (var d in items)
-            yield return new[] { d.DiagnosisName, d.IcdCode ?? "", d.DiagnosisType, d.IsPrimary ? L("yes") : L("no"), d.Notes ?? "" };
+            yield return new[]
+            {
+                d.DiagnosisName,
+                d.IcdCode ?? string.Empty,
+                _enums.DiagnosisType(d.DiagnosisType),
+                _enums.YesNo(d.IsPrimary),
+                d.Notes ?? string.Empty
+            };
     }
 
     private IEnumerable<IEnumerable<string>> BuildTreatmentsRows(List<TreatmentDto> items)
@@ -185,8 +228,15 @@ public sealed class ClinicalHistoryPdfComposer
         yield return new[] { L("colMedication"), L("colDose"), L("colFrequency"), L("colDuration"), L("colRoute") };
         foreach (var t in items)
         {
-            var medName = t.MedicationName ?? t.FreeTextMedication ?? "";
-            yield return new[] { medName, t.Dose, t.Frequency, t.DurationDays?.ToString() ?? "", t.Route };
+            var medName = t.MedicationName ?? t.FreeTextMedication ?? string.Empty;
+            yield return new[]
+            {
+                medName,
+                t.Dose,
+                t.Frequency,
+                t.DurationDays?.ToString() ?? string.Empty,
+                _enums.TreatmentRoute(t.Route)
+            };
         }
     }
 
@@ -194,6 +244,12 @@ public sealed class ClinicalHistoryPdfComposer
     {
         yield return new[] { L("colStudy"), L("colResult"), L("colAbnormal"), L("colNotes") };
         foreach (var s in items)
-            yield return new[] { s.Name, s.Result ?? "", s.IsAbnormal ? L("yes") : L("no"), s.Notes ?? "" };
+            yield return new[]
+            {
+                $"{_enums.StudyType(s.StudyType)}: {s.Name}",
+                s.Result ?? string.Empty,
+                _enums.YesNo(s.IsAbnormal),
+                s.Notes ?? string.Empty
+            };
     }
 }

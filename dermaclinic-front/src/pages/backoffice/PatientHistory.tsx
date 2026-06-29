@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { exportClinicalHistoryPdf } from "../../services/clinicalHistoryService";
 import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import {
@@ -174,6 +175,7 @@ export default function PatientHistory() {
     const [confirmNew, setConfirmNew] = useState(false);
     const [saving, setSaving] = useState(false);
     const [saveError, setSaveError] = useState<string | null>(null);
+    const [pdfLoading, setPdfLoading] = useState<boolean>(false);
 
     usePageTitle(patient?.fullName ?? t("patients.pageTitle"), t("patients.historySubtitle"));
 
@@ -233,6 +235,24 @@ export default function PatientHistory() {
         } finally { setSaving(false); }
     };
 
+
+    const handleDownloadPdf = async (): Promise<void> => {
+        if (!patient) return;
+        setPdfLoading(true);
+        try {
+            const blob = await exportClinicalHistoryPdf(patient.patientCode, 'es');
+            const url  = URL.createObjectURL(blob);
+            const a    = document.createElement('a');
+            a.href     = url;
+            a.download = `historia-clinica-${patient.patientCode}.pdf`;
+            a.click();
+            URL.revokeObjectURL(url);
+        } catch {
+            // silent - the PDF download failed
+        } finally {
+            setPdfLoading(false);
+        }
+    };
     if (loading) return <LoadingSpinner message={t("patients.loading")} />;
 
     if (!patient) return (
@@ -290,6 +310,16 @@ export default function PatientHistory() {
                 <div className="bo-card__header ph-visits-header">
                     <h2 className="bo-card__title">{t("patients.visitsTitle")}</h2>
                     <div className="ph-visits-actions">
+                        {patient.patientCode && (
+                            <button
+                                className="btn btn--outline ph-visit-add-btn"
+                                onClick={handleDownloadPdf}
+                                disabled={pdfLoading}
+                                title={t("patients.downloadPdf")}
+                            >
+                                {pdfLoading ? t("patients.pdfDownloading") : t("patients.downloadPdf")}
+                            </button>
+                        )}
                         {!mr && (
                             <button
                                 className="btn btn--primary ph-visit-add-btn"

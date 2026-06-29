@@ -1,6 +1,9 @@
 ﻿import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { createAppointment } from "../../services/appointmentService";
+import PhoneInputModule from 'react-phone-input-2';
+const PhoneInput = (PhoneInputModule as any).default
+import 'react-phone-input-2/lib/style.css';
 import type {
     AppointmentModalProps,
     CreateAppointmentPayload,
@@ -28,9 +31,9 @@ export default function AppointmentModal({ onClose }: AppointmentModalProps) {
 
     const set =
         <K extends keyof CreateAppointmentPayload>(field: K) =>
-        (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-            setForm((f) => ({ ...f, [field]: e.target.value as CreateAppointmentPayload[K] }));
-        };
+            (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+                setForm((f) => ({ ...f, [field]: e.target.value as CreateAppointmentPayload[K] }));
+            };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
         e.preventDefault();
@@ -78,7 +81,16 @@ export default function AppointmentModal({ onClose }: AppointmentModalProps) {
                         <div className="form-row">
                             <div className="form-group">
                                 <label className="form-label">{t("modal.phone")}</label>
-                                <input className="form-input" value={form.phone} onChange={set("phone")} />
+                                <PhoneInput
+                                    country="uy"
+                                    value={form.phone}
+                                    onChange={(value: string) =>
+                                        setForm(f => ({ ...f, phone: '+' + value }))
+                                    }
+                                    containerClass="phone-input-container"
+                                    inputClass="phone-input-field"
+                                    buttonClass="phone-input-button"
+                                />
                             </div>
                             <div className="form-group">
                                 <label className="form-label">{t("modal.preferredDate")} *</label>

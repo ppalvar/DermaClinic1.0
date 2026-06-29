@@ -108,14 +108,14 @@ export default function ItemSubPanel({
                                             title={item.isPublished ? t("homepage.itemActionHide") : t("homepage.itemActionShow")}
                                             onClick={() => onToggleItem(item)}
                                         >
-                                            {item.isPublished ? t("homepage.itemActionHide") : t("homepage.itemActionShow")}
+                                            <i className={`bi bi-eye${!item.isPublished ? "" : "-slash"}`}></i>
                                         </button>
                                         <button
                                             className="bo-btn-icon bo-btn-icon--danger"
                                             title={t("homepage.itemActionDel")}
                                             onClick={() => onDeleteItem(item.id)}
                                         >
-                                            {t("homepage.itemActionDel")}
+                                            <i className="bi bi-trash"></i>
                                         </button>
                                     </td>
                                 </tr>

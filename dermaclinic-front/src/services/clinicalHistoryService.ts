@@ -42,3 +42,17 @@ export const createMedicalRecord = (patientId: number, payload: import('../types
 // Image upload
 export const uploadStudyImage = (studyId: number, base64Data: string, fileName: string, contentType: string): Promise<{ studyId: number; attachmentUrl: string }> =>
     api.post(`/clinical/studies/${studyId}/image`, { studyId, base64Data, fileName, contentType }).then(r => r.data);
+
+// PDF export (public endpoint - no auth needed)
+export const exportClinicalHistoryPdf = (
+    patientCode: string,
+    lang: string = 'es'
+): Promise<Blob> => {
+    const BASE_URL: string = (import.meta.env.VITE_API_URL as string) ?? 'http://localhost:57379/';
+    const url = `${BASE_URL}clinical/patients/${encodeURIComponent(patientCode)}/history/pdf?lang=${encodeURIComponent(lang)}`;
+    return fetch(url)
+        .then((res) => {
+            if (!res.ok) throw new Error(`PDF export failed: ${res.status}`);
+            return res.blob();
+        });
+};
