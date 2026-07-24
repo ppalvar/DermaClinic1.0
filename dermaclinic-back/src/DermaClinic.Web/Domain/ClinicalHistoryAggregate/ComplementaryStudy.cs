@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Ardalis.SharedKernel;
 
 namespace DermaClinic.Web.Domain.ClinicalHistoryAggregate;
@@ -19,8 +19,7 @@ public class ComplementaryStudy : EntityBase
     [MaxLength(3000)]
     public string? Result { get; private set; }
 
-    [MaxLength(1000)]
-    public string? AttachmentUrl { get; private set; }
+    public List<string> AttachmentUrls { get; private set; } = new();
 
     public bool IsAbnormal { get; private set; }
 
@@ -34,14 +33,15 @@ public class ComplementaryStudy : EntityBase
 
     private ComplementaryStudy() { }
 
-    public void SetAttachmentUrl(string url)
+    public void AddAttachmentUrl(string url)
     {
-        AttachmentUrl = url?.Trim();
+        if (!string.IsNullOrWhiteSpace(url))
+            AttachmentUrls.Add(url.Trim());
     }
 
     public static ComplementaryStudy Create(int visitId, StudyType studyType, string name,
         int createdByUserId, DateOnly? orderedDate = null, DateOnly? resultDate = null,
-        string? result = null, string? attachmentUrl = null, bool isAbnormal = false,
+        string? result = null, bool isAbnormal = false,
         string? notes = null)
     {
         return new ComplementaryStudy
@@ -52,7 +52,6 @@ public class ComplementaryStudy : EntityBase
             OrderedDate     = orderedDate,
             ResultDate      = resultDate,
             Result          = result?.Trim(),
-            AttachmentUrl   = attachmentUrl?.Trim(),
             IsAbnormal      = isAbnormal,
             Notes           = notes?.Trim(),
             CreatedByUserId = createdByUserId,

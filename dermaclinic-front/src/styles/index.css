@@ -13,6 +13,7 @@
 @import './components/patient-history.css';
 @import './components/visit-detail.css';
 @import './components/nomenclators.css';
+@import './components/content-section.css';
 
 /* Multi-language input tabs */
 .ml-input {

@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+﻿import { useEffect, useState, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { exportClinicalHistoryPdf } from "../../services/clinicalHistoryService";
 import { useTranslation } from "react-i18next";
@@ -94,7 +94,7 @@ function PatientHeader({
 // ---------------------------------------------------------------------------
 // MedicalRecordSummaryPanel sub-component
 // ---------------------------------------------------------------------------
-function MedicalRecordSummaryPanel({ mr }: { mr: MedicalRecordSummary }) {
+function MedicalRecordSummaryPanel({ mr, nextConsultation }: { mr: MedicalRecordSummary; nextConsultation?: string | null }) {
     const { t } = useTranslation();
     return (
         <div className="ph-mr-summary">
@@ -120,6 +120,9 @@ function MedicalRecordSummaryPanel({ mr }: { mr: MedicalRecordSummary }) {
                 )}
                 {mr.consentDate && (
                     <InfoCard icon="bi-file-earmark-check" label={t("patients.consentDate")} value={format(new Date(mr.consentDate), "dd/MM/yyyy")} />
+                )}
+                {nextConsultation && (
+                    <InfoCard icon="bi-calendar-plus" label={t("patients.nextConsultation")} value={format(new Date(nextConsultation), "dd/MM/yyyy")} />
                 )}
             </div>
             <div className="ph-mr-badges">
@@ -279,7 +282,7 @@ export default function PatientHistory() {
             {/* Patient card */}
             <div className="bo-card ph-header-card">
                 <PatientHeader patient={patient} onEdit={() => setShowEditPatient(true)} />
-                {mr && <MedicalRecordSummaryPanel mr={mr} />}
+                {mr && <MedicalRecordSummaryPanel mr={mr} nextConsultation={visits.length > 0 ? visits[0].nextConsultationDate : null} />}
             </div>
 
             {/* Edit patient modal */}

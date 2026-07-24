@@ -1,4 +1,4 @@
-import api from './api';
+﻿import api from './api';
 import type {
     Patient, PatientDetail, Visit,
     Medication, DiagnosisCatalogEntry,
@@ -40,7 +40,7 @@ export const createMedicalRecord = (patientId: number, payload: import('../types
     api.post<import('../types/clinical').PatientDetail>(`/clinical/patients/${patientId}/medical-record`, payload).then(r => r.data);
 
 // Image upload
-export const uploadStudyImage = (studyId: number, base64Data: string, fileName: string, contentType: string): Promise<{ studyId: number; attachmentUrl: string }> =>
+export const uploadStudyImage = (studyId: number, base64Data: string, fileName: string, contentType: string): Promise<{ studyId: number; attachmentUrls: string[] }> =>
     api.post(`/clinical/studies/${studyId}/image`, { studyId, base64Data, fileName, contentType }).then(r => r.data);
 
 // PDF export (public endpoint - no auth needed)

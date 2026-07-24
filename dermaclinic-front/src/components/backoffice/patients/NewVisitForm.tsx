@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { getMedications, getDiagnosisCatalog, createVisit, uploadStudyImage } from "../../../services/clinicalHistoryService";
 import ExpandableImage from "../../shared/ExpandableImage";
@@ -44,6 +44,7 @@ export default function NewVisitForm({ medicalRecordId, onSubmit, onCancel, savi
     const [generalExam, setGeneralExam] = useState("");
     const [dermoscopy, setDermoscopy] = useState("");
     const [plan, setPlan] = useState("");
+    const [nextConsultationDate, setNextConsultationDate] = useState("");
 
     const [findings, setFindings] = useState<{
         bodyZone: BodyZone; primaryLesion: PrimaryLesionType; secondaryLesion: SecondaryLesionType;
@@ -95,6 +96,7 @@ export default function NewVisitForm({ medicalRecordId, onSubmit, onCancel, savi
             generalExamination: generalExam || undefined,
             dermoscopicFindings: dermoscopy || undefined,
             assessmentAndPlan: plan || undefined,
+            nextConsultationDate: nextConsultationDate || undefined,
             findings: findings.map((f) => ({
                 bodyZone: f.bodyZone, primaryLesion: f.primaryLesion, secondaryLesion: f.secondaryLesion,
                 distribution: f.distribution, color: f.color || undefined, size: f.size || undefined,
@@ -408,6 +410,7 @@ export default function NewVisitForm({ medicalRecordId, onSubmit, onCancel, savi
                             <input
                                 type="file"
                                 accept="image/*"
+                                multiple
                                 style={{ fontSize: "var(--text-xs)", padding: "0.3rem 0" }}
                                 onChange={(e) => handleImageChange(i, e)}
                             />
@@ -420,6 +423,20 @@ export default function NewVisitForm({ medicalRecordId, onSubmit, onCancel, savi
                         </div>
                     </div>
                 ))}
+            </div>
+
+            {/* Next consultation date */}
+            <div className="pf-section">
+                <p className="pf-section-title">{t("patients.sectionNextConsultation")}</p>
+                <div className="pf-field">
+                    <label className="pf-label">{t("patients.nextConsultationDate")}</label>
+                    <input
+                        type="date"
+                        className="pf-input"
+                        value={nextConsultationDate}
+                        onChange={(e) => setNextConsultationDate(e.target.value)}
+                    />
+                </div>
             </div>
 
             {/* Plan */}

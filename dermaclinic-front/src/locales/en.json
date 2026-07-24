@@ -1,4 +1,4 @@
-{
+﻿{
     "footer":  {
                    "navigate":  "Navigate",
                    "contact":  "Contact",
@@ -214,7 +214,12 @@
                      "newSection":  "New Section",
                      "fieldImageAlt":  "Image Alt",
                      "fieldDisplayOrder":  "Display Order",
-                     "fieldBody":  "Body"
+                     "fieldBody":  "Body",
+                     "imageOrUpload":  "or",
+                     "imageUploadBtn":  "Upload image",
+                     "imageUploading":  "Uploading...",
+                     "imageUrlPlaceholder":  "https://...",
+                     "uploadError":  "Image upload failed. Please try again."
                  },
     "login":  {
                   "emailPlaceholder":  "admin@dermaclinic.com",
@@ -418,6 +423,9 @@
                      "colDocument":  "Document",
                      "secondaryLesion_None":  "None",
                      "downloadPdf":  "Download PDF",
-                     "pdfDownloading":  "Downloading..."
+                     "pdfDownloading":  "Downloading...",
+                     "nextConsultationDate":  "Next consultation date",
+                     "nextConsultation":  "Next consultation",
+                     "sectionNextConsultation":  "Next consultation"
                  }
 }

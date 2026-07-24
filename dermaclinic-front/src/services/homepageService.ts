@@ -1,4 +1,4 @@
-import api from './api';
+﻿import api from './api';
 import type {
     HomepageSection,
     SectionPayload,
@@ -44,3 +44,9 @@ export const toggleItemPublished = (
 
 export const deleteItem = (sectionId: number, itemId: number): Promise<void> =>
     api.delete(`/homepage/${sectionId}/items/${itemId}`).then(() => undefined);
+export const uploadHomepageImage = (
+    base64Data: string,
+    fileName: string,
+    contentType: string
+): Promise<{ url: string }> =>
+    api.post<{ url: string }>('/homepage/upload-image', { base64Data, fileName, contentType }).then((r) => r.data);

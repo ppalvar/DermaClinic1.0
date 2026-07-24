@@ -46,6 +46,81 @@ public static class SeedData
             return;
         }
 
+        var services = HomepageSection.Create(new SectionPayload(
+            SectionType: "Cards",
+            AdminLabel: "Services cards",
+            DisplayOrder: 30,
+            IsPublished: true,
+            Eyebrow: Ml("Nuestros servicios", "Our services", "Nossos servicos"),
+            Title: Ml("Dermatologia clinica y estetica", "Clinical and aesthetic dermatology", "Dermatologia clinica e estetica"),
+            Body: Ml("Ofrecemos una amplia gama de tratamientos dermatologicos.", "We offer a wide range of dermatological treatments.", "Oferecemos uma ampla gama de tratamentos dermatologicos."),
+            SecondaryBody: MultiLanguageText.Empty,
+            ImageUrl: null,
+            ImageAlt: MultiLanguageText.Empty,
+            PrimaryLabel: MultiLanguageText.Empty,
+            PrimaryUrl: null,
+            SecondaryLabel: MultiLanguageText.Empty,
+            SecondaryUrl: null,
+            CssVariant: null
+        ));
+        services.AddItem(new ItemPayload("Card", 10, true, Ml("Acne", "Acne", "Acne"), Ml("Tratamiento de acne", "Acne treatment", "Tratamento de acne"), Ml("Control y tratamiento personalizado del acne con tecnologia moderna.", "Personalized acne control and treatment with modern technology.", "Controle e tratamento personalizado de acne com tecnologia moderna."), null, MultiLanguageText.Empty, MultiLanguageText.Empty, null, null));
+        services.AddItem(new ItemPayload("Card", 20, true, Ml("Dermatoscopia", "Dermoscopy", "Dermatoscopia"), Ml("Estudio de lunares", "Mole assessment", "Avaliacao de pintas"), Ml("Evaluacion y seguimiento de lesiones pigmentadas con dermatoscopio digital.", "Evaluation and follow-up of pigmented lesions with digital dermoscopy.", "Avaliacao e acompanhamento de lesoes pigmentadas com dermatoscopia digital."), null, MultiLanguageText.Empty, MultiLanguageText.Empty, null, null));
+        services.AddItem(new ItemPayload("Card", 30, true, Ml("Dermatologia pediatrica", "Pediatric dermatology", "Dermatologia pediatrica"), Ml("Piel infantil", "Children skin care", "Pele infantil"), Ml("Atencion especializada para ninos con condiciones dermatologicas.", "Specialized care for children with dermatological conditions.", "Atendimento especializado para criancas com condicoes dermatologicas."), null, MultiLanguageText.Empty, MultiLanguageText.Empty, null, null));
+        services.AddItem(new ItemPayload("Card", 40, true, Ml("Laser y estetica", "Laser and aesthetics", "Laser e estetica"), Ml("Tratamientos laser", "Laser treatments", "Tratamentos laser"), Ml("Procedimientos laser para manchas, cicatrices y rejuvenecimiento cutaneo.", "Laser procedures for spots, scars, and skin rejuvenation.", "Procedimentos laser para manchas, cicatrizes e rejuvenescimento cutaneo."), null, MultiLanguageText.Empty, MultiLanguageText.Empty, null, null));
+
+        var blogAcne = HomepageSection.Create(new SectionPayload(
+            SectionType: "Content",
+            AdminLabel: "Blog: Acne y adolescencia",
+            DisplayOrder: 40,
+            IsPublished: true,
+            Eyebrow: Ml("Blog", "Blog", "Blog"),
+            Title: Ml("Acne en la adolescencia: causas y tratamientos efectivos", "Acne in adolescence: causes and effective treatments", "Acne na adolescencia: causas e tratamentos eficazes"),
+            Body: Ml("El acne es la afeccion dermatologica mas frecuente en jovenes. Surge por el aumento de sebaceas, cambios hormonales y la proliferacion de Cutibacterium acnes. Un tratamiento adecuado combina higiene, topicos y antibioticos o isotretinoina cuando es necesario.", "Acne is the most common skin condition in young people. It arises from increased sebaceous activity, hormonal changes, and Cutibacterium acnes proliferation. Proper treatment combines hygiene, topicals, and when necessary, antibiotics or isotretinoin.", "A acne e a afeccao dermatologica mais frequente em jovens. Surge pelo aumento das glandulas sebaceas, mudancas hormonais e proliferacao de Cutibacterium acnes. Um tratamento adequado combina higiene, topicos e antibioticos ou isotretinoina quando necessario."),
+            SecondaryBody: Ml("Consulta a tu dermatologo si el acne persiste mas de 8 semanas o deja cicatrices.", "Consult your dermatologist if acne persists more than 8 weeks or leaves scars.", "Consulte seu dermatologista se a acne persistir mais de 8 semanas ou deixar cicatrizes."),
+            ImageUrl: "https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            ImageAlt: Ml("Adolescente con tratamiento facial", "Teenager with facial treatment", "Adolescente com tratamento facial"),
+            PrimaryLabel: Ml("Pedir turno", "Book appointment", "Agendar consulta"),
+            PrimaryUrl: "#appointment",
+            SecondaryLabel: MultiLanguageText.Empty,
+            SecondaryUrl: null,
+            CssVariant: null
+        ));
+
+        var blogSolar = HomepageSection.Create(new SectionPayload(
+            SectionType: "Content",
+            AdminLabel: "Blog: Proteccion solar",
+            DisplayOrder: 50,
+            IsPublished: true,
+            Eyebrow: Ml("Consejos", "Tips", "Dicas"),
+            Title: Ml("Proteccion solar: por que el SPF 50 no es un lujo", "Sun protection: why SPF 50 is not a luxury", "Protecao solar: por que o FPS 50 nao e um luxo"),
+            Body: Ml("La radiacion ultravioleta es responsable del 80 por ciento del envejecimiento cutaneo y es el principal factor de riesgo para el melanoma. Un protector solar de amplio espectro SPF 50 aplicado cada dos horas es la medida preventiva mas eficaz disponible.", "Ultraviolet radiation is responsible for 80 percent of skin aging and is the main risk factor for melanoma. A broad-spectrum SPF 50 sunscreen applied every two hours is the most effective preventive measure available.", "A radiacao ultravioleta e responsavel por 80 por cento do envelhecimento cutaneo e e o principal fator de risco para o melanoma. Um protetor solar de amplo espectro FPS 50 aplicado a cada duas horas e a medida preventiva mais eficaz disponivel."),
+            SecondaryBody: Ml("Recorda aplicar el protector solar incluso en dias nublados y en interiores frente a ventanas.", "Remember to apply sunscreen even on cloudy days and indoors near windows.", "Lembre-se de aplicar o protetor solar mesmo em dias nublados e em ambientes fechados perto de janelas."),
+            ImageUrl: "https://images.pexels.com/photos/1018476/pexels-photo-1018476.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            ImageAlt: Ml("Proteccion solar en la playa", "Sun protection at the beach", "Protecao solar na praia"),
+            PrimaryLabel: MultiLanguageText.Empty,
+            PrimaryUrl: null,
+            SecondaryLabel: MultiLanguageText.Empty,
+            SecondaryUrl: null,
+            CssVariant: null
+        ));
+
+        var blogPsoriasis = HomepageSection.Create(new SectionPayload(
+            SectionType: "Content",
+            AdminLabel: "Blog: Psoriasis",
+            DisplayOrder: 60,
+            IsPublished: true,
+            Eyebrow: Ml("Informacion clinica", "Clinical information", "Informacao clinica"),
+            Title: Ml("Psoriasis: entendiendo una enfermedad cronica de la piel", "Psoriasis: understanding a chronic skin disease", "Psoriase: entendendo uma doenca cronica da pele"),
+            Body: Ml("La psoriasis es una enfermedad autoinmune cronica que afecta al 2-3 por ciento de la poblacion mundial. Se caracteriza por placas eritematosas con escamas plateadas en codos, rodillas y cuero cabelludo. El tratamiento moderno incluye biologicos que actuan sobre el TNF-alfa y la IL-17, con tasas de remision superiores al 90 por ciento.", "Psoriasis is a chronic autoimmune disease affecting 2-3 percent of the world population. It is characterized by erythematous plaques with silver scales on elbows, knees, and scalp. Modern treatment includes biologics targeting TNF-alpha and IL-17, with remission rates exceeding 90 percent.", "A psoriase e uma doenca autoimune cronica que afeta 2-3 por cento da populacao mundial. E caracterizada por placas eritematosas com escamas prateadas nos cotovelos, joelhos e couro cabeludo. O tratamento moderno inclui biologicos que atuam no TNF-alfa e IL-17, com taxas de remissao superiores a 90 por cento."),
+            SecondaryBody: MultiLanguageText.Empty,
+            ImageUrl: null,
+            ImageAlt: MultiLanguageText.Empty,
+            PrimaryLabel: MultiLanguageText.Empty,
+            PrimaryUrl: null,
+            SecondaryLabel: MultiLanguageText.Empty,
+            SecondaryUrl: null,
+            CssVariant: null
+        ));
         var hero = HomepageSection.Create(new SectionPayload(
             SectionType: "Hero",
             AdminLabel: "Homepage hero",
@@ -85,7 +160,7 @@ public static class SeedData
         welcome.AddItem(new ItemPayload("Stat", 20, true, Ml("Especialidades", "Specialties", "Especialidades"), Ml("8", "8", "8"), MultiLanguageText.Empty, null, MultiLanguageText.Empty, MultiLanguageText.Empty, null, null));
         welcome.AddItem(new ItemPayload("Stat", 30, true, Ml("Anos de experiencia", "Years of experience", "Anos de experiencia"), Ml("+15", "+15", "+15"), MultiLanguageText.Empty, null, MultiLanguageText.Empty, MultiLanguageText.Empty, null, null));
 
-        db.Set<HomepageSection>().AddRange(hero, welcome);
+        db.Set<HomepageSection>().AddRange(hero, welcome, services, blogAcne, blogSolar, blogPsoriasis);
         await db.SaveChangesAsync();
         logger.LogInformation("Homepage sections seeded.");
     }

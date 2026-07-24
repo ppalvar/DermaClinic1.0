@@ -14,7 +14,12 @@ public class ComplementaryStudyConfiguration : IEntityTypeConfiguration<Compleme
         builder.Property(s => s.StudyType).HasConversion<string>().HasMaxLength(20);
         builder.Property(s => s.Name).IsRequired().HasMaxLength(300);
         builder.Property(s => s.Result).HasMaxLength(3000);
-        builder.Property(s => s.AttachmentUrl).HasMaxLength(1000);
+        builder.Property(s => s.AttachmentUrls)
+               .HasConversion(
+                   v => System.Text.Json.JsonSerializer.Serialize(v, (System.Text.Json.JsonSerializerOptions?)null),
+                   v => System.Text.Json.JsonSerializer.Deserialize<List<string>>(v, (System.Text.Json.JsonSerializerOptions?)null) ?? new List<string>())
+               .HasColumnType("text")
+               .HasDefaultValueSql("'[]'");
         builder.Property(s => s.Notes).HasMaxLength(500);
 
         builder.HasOne<User>()

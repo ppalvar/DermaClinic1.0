@@ -20,6 +20,7 @@ public class VisitConfiguration : IEntityTypeConfiguration<Visit>
         builder.Property(v => v.GeneralExamination).HasMaxLength(2000);
         builder.Property(v => v.DermoscopicFindings).HasMaxLength(2000);
         builder.Property(v => v.AssessmentAndPlan).HasMaxLength(3000);
+        builder.Property(v => v.NextConsultationDate).HasColumnType("date");
 
         builder.HasOne(v => v.MedicalRecord)
                .WithMany(r => r.Visits)

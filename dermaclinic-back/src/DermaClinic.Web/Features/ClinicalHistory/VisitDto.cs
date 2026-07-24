@@ -19,7 +19,7 @@ public sealed record TreatmentDto(
 public sealed record ComplementaryStudyDto(
     int Id, string StudyType, string Name,
     DateOnly? OrderedDate, DateOnly? ResultDate,
-    string? Result, string? AttachmentUrl, bool IsAbnormal, string? Notes);
+    string? Result, List<string> AttachmentUrls, bool IsAbnormal, string? Notes);
 
 public sealed record VisitDto(
     int Id,
@@ -37,6 +37,7 @@ public sealed record VisitDto(
     bool IsLocked,
     DateTime? LockedAt,
     DateTime CreatedAt,
+    DateOnly? NextConsultationDate,
     List<ExaminationFindingDto> Findings,
     List<VisitDiagnosisDto> Diagnoses,
     List<TreatmentDto> Treatments,
@@ -58,6 +59,7 @@ public sealed record VisitDto(
         IsLocked           : v.IsLocked,
         LockedAt           : v.LockedAt,
         CreatedAt          : v.CreatedAt,
+        NextConsultationDate: v.NextConsultationDate,
         Findings           : v.Findings.Select(f => new ExaminationFindingDto(
             f.Id, f.BodyZone.ToString(), f.PrimaryLesion.ToString(),
             f.SecondaryLesion.ToString(), f.Color, f.Size,
@@ -72,5 +74,5 @@ public sealed record VisitDto(
             t.Instructions, t.StartDate, t.EndDate)).ToList(),
         Studies            : v.Studies.Select(s => new ComplementaryStudyDto(
             s.Id, s.StudyType.ToString(), s.Name, s.OrderedDate, s.ResultDate,
-            s.Result, s.AttachmentUrl, s.IsAbnormal, s.Notes)).ToList());
+            s.Result, s.AttachmentUrls, s.IsAbnormal, s.Notes)).ToList());
 }

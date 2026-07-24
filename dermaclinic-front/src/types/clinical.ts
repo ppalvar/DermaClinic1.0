@@ -1,4 +1,4 @@
-// -----------------------------------------------------------------------
+﻿// -----------------------------------------------------------------------
 // Clinical History types
 // -----------------------------------------------------------------------
 
@@ -117,7 +117,7 @@ export interface ComplementaryStudy {
     orderedDate: string | null;
     resultDate: string | null;
     result: string | null;
-    attachmentUrl: string | null;
+    attachmentUrls: string[];
     isAbnormal: boolean;
     notes: string | null;
 }
@@ -138,6 +138,7 @@ export interface Visit {
     isLocked: boolean;
     lockedAt: string | null;
     createdAt: string;
+    nextConsultationDate: string | null;
     findings: ExaminationFinding[];
     diagnoses: VisitDiagnosis[];
     treatments: TreatmentEntry[];

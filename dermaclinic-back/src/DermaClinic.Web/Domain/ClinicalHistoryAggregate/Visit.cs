@@ -34,6 +34,7 @@ public class Visit : EntityBase, IAggregateRoot
 
     public int AttendingDoctorId { get; private set; }
 
+    public DateOnly? NextConsultationDate { get; private set; }
     public bool IsLocked { get; private set; }
     public DateTime? LockedAt { get; private set; }
     public int? LockedByUserId { get; private set; }
@@ -55,7 +56,8 @@ public class Visit : EntityBase, IAggregateRoot
         string chiefComplaint, int attendingDoctorId, int createdByUserId,
         string? symptomDuration = null, string? evolutionNotes = null,
         string? generalExamination = null, string? dermoscopicFindings = null,
-        string? assessmentAndPlan = null)
+        string? assessmentAndPlan = null,
+        DateOnly? nextConsultationDate = null)
     {
         return new Visit
         {
@@ -70,6 +72,7 @@ public class Visit : EntityBase, IAggregateRoot
             GeneralExamination = generalExamination?.Trim(),
             DermoscopicFindings = dermoscopicFindings?.Trim(),
             AssessmentAndPlan  = assessmentAndPlan?.Trim(),
+            NextConsultationDate = nextConsultationDate,
             IsLocked           = false,
             CreatedAt          = DateTime.UtcNow
         };

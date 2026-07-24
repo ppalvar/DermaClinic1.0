@@ -96,9 +96,11 @@ namespace DermaClinic.Web.Infrastructure.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("AttachmentUrl")
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
+                    b.Property<string>("AttachmentUrls")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValueSql("'[]'");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -582,6 +584,9 @@ namespace DermaClinic.Web.Infrastructure.Data.Migrations
 
                     b.Property<int>("MedicalRecordId")
                         .HasColumnType("integer");
+
+                    b.Property<DateOnly?>("NextConsultationDate")
+                        .HasColumnType("date");
 
                     b.Property<string>("SymptomDuration")
                         .HasMaxLength(500)

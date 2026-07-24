@@ -13,6 +13,7 @@ public sealed class CreateVisitRequest
     public string? GeneralExamination { get; init; }
     public string? DermoscopicFindings { get; init; }
     public string? AssessmentAndPlan { get; init; }
+    public DateOnly? NextConsultationDate { get; init; }
 
     public List<CreateFindingRequest> Findings { get; init; } = new();
     public List<CreateDiagnosisRequest> Diagnoses { get; init; } = new();

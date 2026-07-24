@@ -43,7 +43,8 @@ public sealed class CreateVisitEndpoint(AppDbContext db)
             evolutionNotes   : req.EvolutionNotes,
             generalExamination  : req.GeneralExamination,
             dermoscopicFindings  : req.DermoscopicFindings,
-            assessmentAndPlan: req.AssessmentAndPlan);
+            assessmentAndPlan: req.AssessmentAndPlan,
+            nextConsultationDate: req.NextConsultationDate);
 
         db.Set<Visit>().Add(visit);
         await db.SaveChangesAsync(ct);
